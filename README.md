@@ -13,4 +13,5 @@
 ## Игры
 
 - **Мурка и Звёздная рыбка** (алгебра и анализ): https://loveclaudebebubu.github.io/murka-zvezdnaya-rybka/
+- **Учебник** (алгебра и анализ): https://loveclaudebebubu.github.io/murka-zvezdnaya-rybka/uchebnik/
 - **Правовая грамотность** (около 470 тестовых вопросов и 45 открытых заданий по 15 темам): https://loveclaudebebubu.github.io/murka-zvezdnaya-rybka/pravo/

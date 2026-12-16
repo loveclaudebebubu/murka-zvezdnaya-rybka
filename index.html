@@ -160,6 +160,8 @@ details summary{cursor:pointer;font-weight:800;color:var(--lilac);margin-top:6px
 .right{background:var(--mintbg);border-color:var(--mint)}.right small{color:var(--mint)}
 .idea{margin:10px 0 0}
 .ecard .row{display:flex;justify-content:flex-end;margin-top:10px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.ref a,.r a{color:var(--pinkd);font-weight:900}
 .tr{font-size:14px;font-weight:900;color:var(--lilac)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -173,6 +175,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--lilac);margin-top:6px
       <h1>Мурка и Звёздная рыбка<svg class="bow" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C22 1 3 3 4 19c1 17 20 19 28 1z" fill="#ff7eb3" stroke="#d6336c" stroke-width="2.2"/><path d="M32 20C42 1 61 3 60 19c-1 17-20 19-28 1z" fill="#ff7eb3" stroke="#d6336c" stroke-width="2.2"/><circle cx="32" cy="20" r="5.2" fill="#ff4f93" stroke="#d6336c" stroke-width="2"/></svg></h1>
       <p class="muted" style="font-weight:800;margin-top:6px">Волшебный тренажёр к КР по алгебре и анализу</p>
       <p class="story">В ночь перед контрольной Туман Неопределённости украл из Волшебной библиотеки все формулы и спрятал их в <b>Звёздную рыбку</b>. Кошка-волшебница <b>Мурка</b> в розовом бантике бросилась в погоню через шесть королевств. Каждый верный ответ — прыжок к рыбке, каждая ошибка — рыбка ускользает, а у Мурки гаснет сердечко.</p>
+      <p><a class="btn book" href="uchebnik/" target="_blank" rel="noopener">📖 Открыть учебник</a></p>
       <ul class="rules">
         <li>8 верных ответов — рыбка поймана</li>
         <li>3 сердечка</li>
@@ -190,6 +193,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--lilac);margin-top:6px
 <section id="play" hidden>
   <div class="hud">
     <button class="btn ghost" id="back">← Карта</button>
+    <a class="btn ghost" href="uchebnik/" target="_blank" rel="noopener">📖 Учебник</a>
     <div class="title" id="ptitle"></div>
     <span class="combo" id="combo"></span>
     <span class="lives" id="lives"></span>
@@ -220,7 +224,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--lilac);margin-top:6px
 </section>
 
 <section id="errs" hidden>
-  <div class="hud"><button class="btn ghost" id="errBack">← Карта</button></div>
+  <div class="hud"><button class="btn ghost" id="errBack">← Карта</button><a class="btn ghost" href="uchebnik/" target="_blank" rel="noopener">📖 Учебник</a></div>
   <div class="errhead">
     <span class="ico big-ico">✎</span>
     <div>
@@ -1313,6 +1317,7 @@ const typeset=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimit
 const starStr=n=>[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('');
 const scene=(sym,bubble)=>`<div class="scene"><div class="stars"></div><div class="moon"></div><div class="sym">${sym}</div>${CASTLE}<div class="ground"></div><div class="fish">${FISH}</div><div class="cat">${CAT}</div><div class="hearts-fx"></div>${bubble?`<div class="bubble">${bubble}</div>`:''}</div>`;
 const realmOf=q=>REALMS.find(x=>x.id==q.realm);
+const refLink=r=>r.replace(/§(\d)\.(\d)|П\.(\d)/g,(m,a,b,c)=>`<a href="uchebnik/#${c?'s5-'+c:'s'+a+'-'+b}" target="_blank" rel="noopener">${m}</a>`);
 const steps=q=>q.s.length?`<div class="steps"><div class="sh">Разбор по шагам: что куда</div><ol>${q.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:'';
 
 function show(id){for(const s of ['home','play','end','errs'])$(s).hidden=s!=id;window.scrollTo(0,0)}
@@ -1333,7 +1338,7 @@ function errs(){
  $('errCount').textContent=L.length?`${L.length} ${plural(L.length,'вопрос','вопроса','вопросов')}`:'';
  $('errPlay').hidden=!L.length;
  $('errList').innerHTML=L.length?L.map((q,i)=>{const m=MISS[q.q];return `<li class="ecard">
-  <div class="qmeta"><span>${realmOf(q).name}</span><span>${q.r}</span>${q.d?`<span class="demo">${q.d}</span>`:''}${m.n>1?`<span>ошибок: ${m.n}</span>`:''}</div>
+  <div class="qmeta"><span>${realmOf(q).name}</span><span>${refLink(q.r)}</span>${q.d?`<span class="demo">${q.d}</span>`:''}${m.n>1?`<span>ошибок: ${m.n}</span>`:''}</div>
   <div class="qtext">${q.q}</div>
   <div class="pair"><div class="was"><small>Твой ответ</small>${m.last||'—'}</div><div class="right"><small>Правильно</small>${q.a}</div></div>
   <p class="idea"><b>Идея:</b> ${q.e}</p>${steps(q)}
@@ -1369,7 +1374,7 @@ function next(){
  if(!S.queue.length)S.queue=S.r.train?shuffle(missList()):shuffle(Q[S.r.id]);
  const q=S.queue.shift();S.q=q;S.asked++;S.locked=false;
  S.opts=shuffle([q.a,...q.w]);
- $('qmeta').innerHTML=`<span>Вопрос ${S.asked}</span>${q.d?`<span class="demo">★ ${q.d}</span>`:''}<span>${q.r}</span>${S.r.final||S.r.train?`<span>${realmOf(q).name}</span>`:''}`;
+ $('qmeta').innerHTML=`<span>Вопрос ${S.asked}</span>${q.d?`<span class="demo">★ ${q.d}</span>`:''}<span>${refLink(q.r)}</span>${S.r.final||S.r.train?`<span>${realmOf(q).name}</span>`:''}`;
  $('qtext').innerHTML=q.q;
  $('opts').innerHTML=S.opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${o}</span></button>`).join('');
  $('fb').innerHTML='';
@@ -1395,7 +1400,7 @@ function answer(i){
  }
  hud();
  const label=done=='win'?'Забрать формулы →':done=='lose'?'Итоги →':'Дальше →';
- $('fb').innerHTML=`<div class="fb ${good?'good':'bad'}"><h4>${head}</h4>${good?'':`<p><b>Правильно:</b> ${q.a}</p>`}<p><b>Идея:</b> ${q.e}</p>${good?`<details><summary>Разбор по шагам</summary>${steps(q)}</details>`:steps(q)}<p class="ref">Учебник: ${q.r}${good?'':' · вопрос добавлен в «Работу над ошибками»'}</p><div class="row"><button class="btn" id="nx">${label}</button></div></div>`;
+ $('fb').innerHTML=`<div class="fb ${good?'good':'bad'}"><h4>${head}</h4>${good?'':`<p><b>Правильно:</b> ${q.a}</p>`}<p><b>Идея:</b> ${q.e}</p>${good?`<details><summary>Разбор по шагам</summary>${steps(q)}</details>`:steps(q)}<p class="ref">Учебник: ${refLink(q.r)}${good?'':' · вопрос добавлен в «Работу над ошибками»'}</p><div class="row"><button class="btn" id="nx">${label}</button></div></div>`;
  typeset($('fb'));
  $('nx').onclick=()=>done?end(done):next();
  $('nx').focus({preventScroll:true});
@@ -1416,7 +1421,7 @@ function end(res){
  const n=missList().length;$('toErr2').hidden=!n;$('toErr2').textContent=`Работа над ошибками (${n})`;
  const uniq=[...new Set(S.miss)];
  $('mh').textContent=uniq.length?'Ошибки этого забега':'Ошибок нет — так держать!';
- $('miss').innerHTML=uniq.map(q=>`<li><div>${q.q}</div><div class="a">${q.a}</div><div>${q.e}</div>${steps(q)}<div class="r">Учебник: ${q.r}</div></li>`).join('');
+ $('miss').innerHTML=uniq.map(q=>`<li><div>${q.q}</div><div class="a">${q.a}</div><div>${q.e}</div>${steps(q)}<div class="r">Учебник: ${refLink(q.r)}</div></li>`).join('');
  show('end');typeset($('end'));
 }
 
