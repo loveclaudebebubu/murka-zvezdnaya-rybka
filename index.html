@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мурка и Звёздная рыбка</title>
+<meta name="claude:search" content="Игра-тренажёр с закрытыми вопросами для подготовки к контрольной по алгебре и анализу: пределы, производные, интегралы, матрицы, системы, собственные векторы, функции нескольких переменных. Кошка-волшебница с розовым бантиком гонится за Звёздной рыбкой: верный ответ приближает её, ошибка гасит сердечко. Розовый сказочный стиль, формулы, разборы ответов, финальный смешанный уровень. Похоже на викторину или квиз.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe6f1,#1c0c24);--bg2:light-dark(#fff4fa,#2a1336);
+--ink:light-dark(#2a1830,#fbeaf6);--muted:light-dark(#7a6283,#cfb0d8);
+--pink:#ff2f7e;--pinkd:light-dark(#c3165f,#ff8cbf);--lilac:light-dark(#7b4fe0,#b99bff);
+--mint:light-dark(#11865a,#5fe0a8);--mintbg:light-dark(#e3f8ee,#133a2b);
+--red:light-dark(#d42a4d,#ff7f98);--redbg:light-dark(#ffe6eb,#45162a);
+--card:light-dark(rgba(255,255,255,.86),rgba(58,26,70,.82));--line:light-dark(#ffc4dd,#5c2e6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 10% 0,light-dark(#ffd0e6,#3d1650) 0,transparent 40%),radial-gradient(circle at 100% 30%,light-dark(#eadcff,#2a1650) 0,transparent 45%)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px clamp(14px,3vw,28px) 48px}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;margin:0;font-weight:900;color:var(--pinkd)}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;font-weight:900}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+
+/* scene */
+.scene{position:relative;height:clamp(210px,36vh,330px);border-radius:28px;overflow:hidden;
+background:linear-gradient(180deg,#5a2d93 0%,#b04fae 52%,#ffa9cf 100%);box-shadow:0 10px 30px light-dark(rgba(214,51,108,.25),rgba(0,0,0,.5));isolation:isolate}
+.scene .stars{position:absolute;inset:0;background-image:
+radial-gradient(2px 2px at 8% 14%,#fff,transparent),radial-gradient(2px 2px at 22% 32%,#fff,transparent),radial-gradient(3px 3px at 36% 10%,#fff6c9,transparent),
+radial-gradient(2px 2px at 48% 26%,#fff,transparent),radial-gradient(2px 2px at 61% 8%,#fff,transparent),radial-gradient(3px 3px at 72% 30%,#fff,transparent),
+radial-gradient(2px 2px at 88% 16%,#fff,transparent),radial-gradient(2px 2px at 94% 40%,#fff6c9,transparent),radial-gradient(2px 2px at 14% 46%,#fff,transparent);animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.45}}
+.scene .moon{position:absolute;top:9%;right:9%;width:clamp(36px,6vw,54px);aspect-ratio:1;border-radius:50%;background:#fff3c4;box-shadow:0 0 30px 8px rgba(255,243,196,.55),inset -10px -4px 0 #ffe08a}
+.scene .sym{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-size:clamp(70px,14vw,140px);font-weight:900;color:rgba(255,255,255,.13);line-height:1;font-family:"Times New Roman",serif;font-style:italic;pointer-events:none}
+.scene .castle{position:absolute;bottom:24%;right:2%;width:32%;max-width:260px;opacity:.55}
+.scene .ground{position:absolute;left:-5%;right:-5%;bottom:-2%;height:30%;background:linear-gradient(#ff8cc4,#d65bb4);border-radius:50% 50% 0 0/40% 40% 0 0}
+.scene .ground::after{content:"";position:absolute;left:5%;right:5%;top:34%;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 18px,transparent 18px 34px)}
+.cat{position:absolute;bottom:13%;left:calc(1% + var(--p,0) * 60%);width:clamp(92px,17vw,150px);transition:left .9s cubic-bezier(.3,1.4,.5,1);z-index:3}
+.cat svg,.fish svg{display:block;width:100%;height:auto;overflow:visible}
+.fish{position:absolute;bottom:30%;right:5%;width:clamp(62px,11vw,104px);animation:bob 1.6s ease-in-out infinite;z-index:2;filter:drop-shadow(0 0 12px rgba(255,230,150,.9))}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-6deg)}}
+.legs rect{fill:#fff;stroke:#2a1830;stroke-width:3;transform-box:fill-box;transform-origin:50% 12%}
+.run .l1{animation:leg .22s infinite alternate linear}.run .l2{animation:leg .22s infinite alternate-reverse linear}
+@keyframes leg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+.tail{transform-box:fill-box;transform-origin:100% 100%;animation:tail 1.2s ease-in-out infinite alternate}
+@keyframes tail{to{transform:rotate(14deg)}}
+.cat.run::before{content:"✦ ✧ ✦";position:absolute;left:-30%;top:40%;color:#fff6c9;font-size:18px;letter-spacing:4px;text-shadow:0 0 8px #fff;animation:trail .9s ease-out}
+@keyframes trail{from{opacity:1}to{opacity:0;transform:translateX(-20px)}}
+.cat.oops{animation:oops .5s}
+@keyframes oops{20%,60%{transform:translateX(-8px) rotate(-6deg)}40%,80%{transform:translateX(8px) rotate(6deg)}}
+.scene.splash .fish{animation:escape .7s ease-out,bob 1.6s 0.7s ease-in-out infinite}
+@keyframes escape{40%{transform:translate(18px,-26px) rotate(18deg) scale(1.1)}}
+.scene.caught .cat{left:calc(100% - 5% - clamp(62px,11vw,104px) - clamp(60px,11vw,100px))}
+.scene.caught .fish{animation:hug 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 22px #fff6c9)}
+@keyframes hug{to{transform:scale(1.15) rotate(8deg)}}
+.scene.lost .fish{animation:away 1.4s ease-in forwards}
+@keyframes away{to{transform:translate(160px,-70px) scale(.5);opacity:0}}
+.hearts-fx{position:absolute;inset:0;pointer-events:none;z-index:4}
+.hearts-fx span{position:absolute;bottom:40%;color:#fff;font-size:22px;text-shadow:0 0 10px #ff2f7e;animation:up 1.6s ease-out forwards}
+@keyframes up{to{transform:translateY(-120px) scale(1.4);opacity:0}}
+.bubble{position:absolute;left:3%;top:6%;max-width:min(62%,420px);background:rgba(255,255,255,.92);color:#2a1830;border-radius:18px 18px 18px 4px;padding:8px 14px;font-weight:800;font-size:15px;line-height:1.35;z-index:5;box-shadow:0 6px 16px rgba(60,10,60,.25)}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;margin-bottom:22px}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero .scene{height:clamp(240px,44vh,380px)}
+.bow{display:inline-block;width:44px;height:28px;vertical-align:-4px;margin-left:6px}
+.story{font-size:17px;max-width:62ch}
+.story b{color:var(--pinkd)}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.rules li{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.realms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.realm{display:flex;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px 16px;min-height:96px;transition:transform .15s,border-color .15s;backdrop-filter:blur(8px)}
+.realm:hover{transform:translateY(-3px);border-color:var(--pink)}
+.realm .ico{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:italic 900 28px "Times New Roman",serif;color:#fff;background:linear-gradient(135deg,#ff5fa2,#9b6dff);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.realm h3{margin:0;font-size:18px;line-height:1.2;font-weight:900}
+.realm small{display:block;color:var(--muted);font-weight:700;font-size:13px;margin-top:2px}
+.stars3{color:#ffb800;letter-spacing:2px;font-size:16px;margin-top:2px}
+.stars3 .off{color:var(--line)}
+.realm.final{grid-column:1/-1;background:linear-gradient(120deg,light-dark(#ffd6e8,#55204f),light-dark(#e6dcff,#2f2160));border-color:var(--pink)}
+.realm.final .ico{background:linear-gradient(135deg,#ffb800,#ff2f7e)}
+.sec{margin:26px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.reset{margin-left:auto;background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;min-height:44px}
+
+/* play */
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.btn{border:0;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:900;background:var(--pink);color:#fff;box-shadow:0 4px 0 #b3185a;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b3185a}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.hud .title{font-weight:900;font-size:18px;flex:1 1 200px}
+.lives{font-size:24px;letter-spacing:3px;color:var(--pink);text-shadow:0 2px 0 light-dark(#ffc4dd,#000)}
+.lives .off{color:var(--line);text-shadow:none}
+.prog{display:flex;gap:4px;align-items:center;flex:1 1 100%}
+.prog i{flex:1;height:10px;border-radius:6px;background:var(--line)}
+.prog i.on{background:linear-gradient(90deg,#ff5fa2,#ffb800)}
+.combo{font-weight:900;color:var(--lilac);font-size:14px}
+.qcard{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:clamp(16px,3vw,26px);backdrop-filter:blur(8px)}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.qmeta span{background:var(--bg2);border-radius:999px;padding:3px 10px}
+.qtext{font-size:clamp(18px,2.4vw,21px);font-weight:800;line-height:1.45;margin-bottom:16px;overflow-x:auto;overflow-y:hidden}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:680px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:10px 14px;min-height:56px;font-size:17px;font-weight:700;transition:border-color .15s,transform .1s;overflow-x:auto;overflow-y:hidden}
+.opt:hover:not(:disabled){border-color:var(--pink);transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;font-size:14px}
+.opt.ok{border-color:var(--mint);background:var(--mintbg)}.opt.ok b{background:var(--mint)}
+.opt.bad{border-color:var(--red);background:var(--redbg)}.opt.bad b{background:var(--red)}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:20px;padding:14px 16px;border:2px solid}
+.fb.good{background:var(--mintbg);border-color:var(--mint)}
+.fb.bad{background:var(--redbg);border-color:var(--red)}
+.fb h4{margin:0 0 4px;font-size:18px;font-weight:900}
+.fb.good h4{color:var(--mint)}.fb.bad h4{color:var(--red)}
+.fb .ref{font-size:14px;color:var(--muted);font-weight:700;margin:6px 0 0}
+.fb .row{display:flex;justify-content:flex-end;margin-top:10px}
+.katex{font-size:1.06em}
+
+/* end */
+.endgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.endgrid{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.big{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:900;color:var(--pinkd);margin:10px 0}
+.endstars{font-size:40px;color:#ffb800;letter-spacing:6px}.endstars .off{color:var(--line)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 16px;font-weight:700}
+.stats strong{display:block;font-size:26px;font-weight:900;color:var(--pinkd)}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.miss li{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;overflow-x:auto}
+.miss .a{color:var(--mint);font-weight:800;margin-top:4px}
+.miss .r{font-size:13px;color:var(--muted);font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dtag{display:inline-block;margin-top:5px;background:linear-gradient(90deg,#ffd23f,#ffb800);color:#3a2400;font-weight:900;font-size:12px;border-radius:999px;padding:2px 10px}
+.qmeta .demo{background:linear-gradient(90deg,#ffd23f,#ffb800);color:#3a2400}
+.realm.errs{grid-column:1/-1;border-style:dashed;border-color:var(--lilac)}
+.realm.errs .ico{background:linear-gradient(135deg,#9b6dff,#5b2d93)}
+.steps{margin-top:10px;background:var(--card);border-radius:16px;padding:10px 14px 10px 10px;border:2px dashed var(--line)}
+.steps .sh{font-weight:900;color:var(--lilac);margin:0 0 4px 4px}
+.steps ol{margin:0;padding-left:26px;display:grid;gap:6px}
+.steps li{padding-left:4px;overflow-x:auto;overflow-y:hidden}
+.steps li::marker{font-weight:900;color:var(--pinkd)}
+details summary{cursor:pointer;font-weight:800;color:var(--lilac);margin-top:6px;min-height:32px}
+.errhead{display:flex;gap:18px;align-items:flex-start;margin:6px 0 18px}
+.big-ico{flex:none;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:36px;color:#fff;background:linear-gradient(135deg,#9b6dff,#ff5fa2)}
+.errhead h1{font-size:clamp(30px,4.6vw,44px)}
+.elist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ecard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(14px,2.6vw,22px)}
+.ecard .qtext{margin-bottom:10px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.pair>div{border-radius:16px;padding:8px 14px;border:2px solid;overflow-x:auto;font-weight:700}
+.pair small{display:block;font-size:13px;font-weight:900}
+.was{background:var(--redbg);border-color:var(--red)}.was small{color:var(--red)}
+.right{background:var(--mintbg);border-color:var(--mint)}.right small{color:var(--mint)}
+.idea{margin:10px 0 0}
+.ecard .row{display:flex;justify-content:flex-end;margin-top:10px}
+.tr{font-size:14px;font-weight:900;color:var(--lilac)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <div class="hero">
+    <div>
+      <h1>Мурка и Звёздная рыбка<svg class="bow" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C22 1 3 3 4 19c1 17 20 19 28 1z" fill="#ff7eb3" stroke="#d6336c" stroke-width="2.2"/><path d="M32 20C42 1 61 3 60 19c-1 17-20 19-28 1z" fill="#ff7eb3" stroke="#d6336c" stroke-width="2.2"/><circle cx="32" cy="20" r="5.2" fill="#ff4f93" stroke="#d6336c" stroke-width="2"/></svg></h1>
+      <p class="muted" style="font-weight:800;margin-top:6px">Волшебный тренажёр к КР по алгебре и анализу</p>
+      <p class="story">В ночь перед контрольной Туман Неопределённости украл из Волшебной библиотеки все формулы и спрятал их в <b>Звёздную рыбку</b>. Кошка-волшебница <b>Мурка</b> в розовом бантике бросилась в погоню через шесть королевств. Каждый верный ответ — прыжок к рыбке, каждая ошибка — рыбка ускользает, а у Мурки гаснет сердечко.</p>
+      <ul class="rules">
+        <li>8 верных ответов — рыбка поймана</li>
+        <li>3 сердечка</li>
+        <li>★ задания из демоверсии в каждом блоке</li>
+        <li>ошибки вернутся позже</li>
+        <li>клавиши 1–4 и Enter</li>
+      </ul>
+    </div>
+    <div id="heroScene"></div>
+  </div>
+  <div class="sec"><h2>Королевства</h2><span class="muted">по главам учебника</span><button class="reset" id="reset">Сбросить звёзды</button></div>
+  <div class="realms" id="realms"></div>
+</section>
+
+<section id="play" hidden>
+  <div class="hud">
+    <button class="btn ghost" id="back">← Карта</button>
+    <div class="title" id="ptitle"></div>
+    <span class="combo" id="combo"></span>
+    <span class="lives" id="lives"></span>
+    <div class="prog" id="prog"></div>
+  </div>
+  <div id="pscene"></div>
+  <div class="qcard">
+    <div class="qmeta" id="qmeta"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+  </div>
+</section>
+
+<section id="end" hidden>
+  <div class="endgrid">
+    <div id="escene"></div>
+    <div>
+      <div class="endstars" id="estars"></div>
+      <div class="big" id="etitle"></div>
+      <p class="story" id="etext"></p>
+      <div class="stats" id="estats"></div>
+      <div class="btns"><button class="btn" id="again">Ещё раз</button><button class="btn ghost" id="toErr2">Работа над ошибками</button><button class="btn ghost" id="tomap">На карту</button></div>
+    </div>
+  </div>
+  <div class="sec"><h2 id="mh">Что повторить</h2></div>
+  <ul class="miss" id="miss"></ul>
+</section>
+
+<section id="errs" hidden>
+  <div class="hud"><button class="btn ghost" id="errBack">← Карта</button></div>
+  <div class="errhead">
+    <span class="ico big-ico">✎</span>
+    <div>
+      <h1>Работа над ошибками</h1>
+      <p class="story">Здесь собраны все вопросы, где Мурка споткнулась, из всех королевств. У каждого сразу видно: твой ответ, правильный ответ и разбор по шагам — что откуда берётся и куда подставляется. Прочитай разборы, потом нажми «Перерешать»: верно решённые вопросы исчезнут из списка.</p>
+      <div class="btns"><button class="btn" id="errPlay">Перерешать все ошибки</button><span class="muted" id="errCount" style="align-self:center;font-weight:800"></span></div>
+    </div>
+  </div>
+  <ul class="elist" id="errList"></ul>
+</section>
+
+</div>
+
+<script type="text/plain" id="qs">
+# lim
+Q: Шаг из демо-интеграла 1е: $\displaystyle\lim_{x\to0+}(x^2-x)\ln x=$
+D: Демо №1е · шаг решения
++ $0$
+- $-\infty$
+- $1$
+- $-1$
+E: Неопределённость $0\cdot\infty$: переносим множитель в знаменатель и применяем Лопиталя.
+S: Записываем $(x^2-x)\ln x=(x-1)\cdot x\ln x$. Множитель $(x-1)\to-1$ — он не мешает.
+S: Остаётся $x\ln x$ — тип $[0\cdot\infty]$. Переносим $x$ вниз: $x\ln x=\dfrac{\ln x}{1/x}$ — теперь тип $[\infty/\infty]$.
+S: Лопиталь: производная числителя $\frac1x$ — наверх, производная знаменателя $-\frac1{x^2}$ — вниз: $\dfrac{1/x}{-1/x^2}=-x\to0$.
+S: Значит, $(x-1)\cdot x\ln x\to(-1)\cdot0=0$. Поэтому в демо-интеграле 1е подстановка нижнего предела $0$ даёт ноль.
+R: §1.3, §2.5, §3.5
+Q: В демо-интеграле 1а подставляют $\operatorname{arctg}1$. Чему он равен?
+D: Демо №1а · шаг решения
++ $\frac{\pi}{4}$
+- $\frac{\pi}{2}$
+- $1$
+- $\frac{\pi}{3}$
+E: $\operatorname{tg}\frac\pi4=1$, значит $\operatorname{arctg}1=\frac\pi4$; а $\operatorname{arcsin}1=\frac\pi2$ (это для 1б).
+S: Арктангенс отвечает на вопрос: «тангенс какого угла равен 1?»
+S: $\operatorname{tg}\frac\pi4=\frac{\sin\pi/4}{\cos\pi/4}=1$ — значит ответ $\frac\pi4$.
+S: В 1а это число подставляется в $\frac{\operatorname{arctg}^5x}{5}$: получаем $\frac{(\pi/4)^5}{5}$.
+R: §1.2, §3.5
+Q: $\displaystyle\lim_{x\to\infty}\frac{3x^2-x+1}{5x^2+4}=$
++ $\frac35$
+- $0$
+- $\infty$
+- $\frac14$
+E: Степени числителя и знаменателя равны — предел равен отношению старших коэффициентов: $3/5$.
+S: Подставляем $\infty$ — получаем $[\infty/\infty]$.
+S: Выносим $x^2$ (старшую степень) и сверху, и снизу: $\dfrac{x^2(3-\frac1x+\frac1{x^2})}{x^2(5+\frac4{x^2})}$.
+S: $x^2$ сокращаем, дроби $\frac1x,\frac1{x^2}\to0$. Остаётся $\frac35$.
+R: §1.3, тип ∞/∞
+Q: $\displaystyle\lim_{x\to3}\frac{x^2-9}{x^2-x-6}=$
++ $\frac65$
+- $0$
+- $1$
+- $\infty$
+E: Раскладываем: $\frac{(x-3)(x+3)}{(x-3)(x+2)}=\frac{x+3}{x+2}\to\frac65$.
+S: Подставляем $x=3$: $\frac{0}{0}$ — значит, сверху и снизу есть общий множитель $(x-3)$.
+S: Числитель: $x^2-9=(x-3)(x+3)$. Знаменатель: корни $3$ и $-2$, значит $(x-3)(x+2)$.
+S: Сокращаем $(x-3)$ и подставляем $x=3$ в то, что осталось: $\frac{3+3}{3+2}=\frac65$.
+R: §1.3, тип 0/0
+Q: $\displaystyle\lim_{x\to0}\frac{\sin 5x}{\operatorname{tg} 9x}=$
++ $\frac59$
+- $\frac95$
+- $1$
+- $0$
+E: Эквивалентности: $\sin5x\sim5x$, $\operatorname{tg}9x\sim9x$.
+S: Числитель: $\sin5x$ заменяем на $5x$ (аргумент синуса уходит наружу).
+S: Знаменатель: $\operatorname{tg}9x$ заменяем на $9x$.
+S: $\frac{5x}{9x}$ — $x$ сокращается, остаётся $\frac59$.
+R: §1.4–1.5
+Q: $\displaystyle\lim_{x\to\infty}\left(1+\frac3x\right)^{2x}=$
++ $e^6$
+- $e^3$
+- $e^{3/2}$
+- $1$
+E: Второй замечательный предел.
+S: Тип $[1^\infty]$. Малое слагаемое $\alpha=\frac3x$.
+S: Внутрь ставим показатель $\frac1\alpha=\frac x3$: $\left[(1+\frac3x)^{x/3}\right]$ — это $\to e$.
+S: Снаружи компенсируем: $\alpha\cdot\beta=\frac3x\cdot2x=6$. Ответ $e^6$.
+R: §1.4, тип 1^∞
+Q: $\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+4x}-x\right)=$
++ $2$
+- $0$
+- $4$
+- $\infty$
+E: Умножаем на сопряжённое.
+S: Тип $[\infty-\infty]$ с корнем — умножаем и делим на сопряжённое $\sqrt{x^2+4x}+x$.
+S: Сверху получается разность квадратов: $(x^2+4x)-x^2=4x$.
+S: Снизу выносим $x$: $x(\sqrt{1+4/x}+1)$. Сокращаем $x$: $\frac{4}{\sqrt{1+0}+1}=2$.
+R: §1.3, тип ∞−∞
+Q: $\displaystyle\lim_{x\to\infty}\left(\frac{x+5}{x+1}\right)^{x}=$
++ $e^4$
+- $e^5$
+- $e$
+- $1$
+E: Выделяем целую часть и сводим ко второму замечательному пределу.
+S: Основание $\to1$, показатель $\to\infty$: тип $[1^\infty]$.
+S: Целая часть: $\frac{x+5}{x+1}=\frac{x+1+4}{x+1}=1+\frac4{x+1}$, то есть $\alpha=\frac4{x+1}$.
+S: Показатель после $e$: $\alpha\cdot x=\frac{4x}{x+1}\to4$. Ответ $e^4$.
+R: §1.4
+Q: Какая эквивалентность при $x\to0$ записана <u>неверно</u>?
++ $1-\cos x\sim x$
+- $\ln(1+x)\sim x$
+- $e^x-1\sim x$
+- $\operatorname{arctg}x\sim x$
+E: Правильно $1-\cos x\sim\frac{x^2}{2}$.
+S: Вспоминаем формулу: $1-\cos x=2\sin^2\frac x2$.
+S: $\sin\frac x2\sim\frac x2$, значит $2\cdot\left(\frac x2\right)^2=\frac{x^2}2$.
+S: Остальные три строки — прямо из таблицы эквивалентностей §1.5.
+R: §1.5
+Q: $\displaystyle\lim_{x\to0}\frac{1-\cos7x}{1-\cos3x}=$
++ $\frac{49}{9}$
+- $\frac73$
+- $\frac{9}{49}$
+- $1$
+E: $1-\cos\alpha\sim\frac{\alpha^2}{2}$.
+S: Сверху $\alpha=7x$: заменяем на $\frac{(7x)^2}2=\frac{49x^2}2$.
+S: Снизу $\alpha=3x$: заменяем на $\frac{9x^2}2$.
+S: Делим: $\frac{49x^2/2}{9x^2/2}=\frac{49}9$.
+R: §1.5
+Q: $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}=$
++ $1$
+- $0$
+- $2$
+- $\frac12$
+E: Умножаем на сопряжённое.
+S: Тип $[0/0]$ с корнями — умножаем верх и низ на $\sqrt{1+x}+\sqrt{1-x}$.
+S: Сверху: $(1+x)-(1-x)=2x$. Снизу: $x(\sqrt{1+x}+\sqrt{1-x})$.
+S: Сокращаем $x$, подставляем $0$: $\frac{2}{1+1}=1$.
+R: §1.3
+Q: $\displaystyle\lim_{x\to\infty}\frac{x+3}{2x^2+3x+4}=$
++ $0$
+- $\frac12$
+- $\frac34$
+- $\infty$
+E: Степень числителя меньше степени знаменателя — предел $0$.
+S: Сверху степень 1, снизу степень 2.
+S: Делим всё на $x^2$: $\frac{\frac1x+\frac3{x^2}}{2+\frac3x+\frac4{x^2}}\to\frac{0}{2}=0$.
+R: §1.3
+Q: $\displaystyle\lim_{x\to+\infty}\operatorname{arctg}x=$
++ $\frac{\pi}{2}$
+- $\pi$
+- $0$
+- не существует
+E: Асимптота $y=\frac\pi2$ справа и $y=-\frac\pi2$ слева.
+S: Тангенс уходит в $+\infty$, когда угол подходит к $\frac\pi2$.
+S: Значит, обратная функция при $x\to+\infty$ подходит к $\frac\pi2$.
+R: §1.2
+Q: Почему в $\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}$ нельзя заменить $\sin x$ на $x$?
++ в разности заменять нельзя, получится неверный $0$ (верно $-\frac16$)
+- потому что $\sin x$ не эквивалентен $x$
+- можно, ответ действительно $0$
+- потому что $x^3$ — не бесконечно малая
+E: Эквивалентные б.м. заменяют только множители, а не слагаемые.
+S: Если заменить, сверху получится $x-x=0$ — потерялась вся информация.
+S: Правило: менять можно только целый числитель/знаменатель или их множители.
+R: §1.5, «Осторожно»
+Q: Функция имеет предел в точке $x_0$ тогда и только тогда, когда…
++ левый и правый пределы существуют и равны
+- она определена в точке $x_0$
+- $f(x_0)=0$
+- существует хотя бы один односторонний предел
+E: Значение в самой точке на предел не влияет.
+S: Подходим к $x_0$ слева — получаем одно число, справа — другое.
+S: Предел есть только если эти числа совпадают.
+R: §1.2
+# der
+Q: Демо №2 (тип): неявная функция $x^3+y^3-3xy=0$. Найдите $y'$.
+D: Демо №2 · неявная функция
++ $\dfrac{y-x^2}{y^2-x}$
+- $\dfrac{x^2-y}{y^2-x}$
+- $\dfrac{y^2-x}{y-x^2}$
+- $\dfrac{3x^2-3y}{3y^2}$
+E: $y'=-\dfrac{F'_x}{F'_y}$.
+S: Всё переносим в одну часть: $F(x,y)=x^3+y^3-3xy$.
+S: $F'_x$ (y — число): $3x^2-3y$. $F'_y$ (x — число): $3y^2-3x$.
+S: Подставляем в формулу: $y'=-\dfrac{3x^2-3y}{3y^2-3x}$. Сокращаем на 3 и вносим минус в числитель: $\dfrac{y-x^2}{y^2-x}$.
+S: Если в задаче дана точка — подставляйте её координаты в конце.
+R: §2.3, П.2
+Q: Демо №2 (тип): $2x^7+3y^5-5xy=0$. Найдите $y'$.
+D: Демо №2 · неявная функция
++ $\dfrac{5y-14x^6}{15y^4-5x}$
+- $\dfrac{14x^6-5y}{15y^4-5x}$
+- $\dfrac{5y-14x^6}{15y^4}$
+- $\dfrac{14x^6}{15y^4}$
+E: Дифференцируем обе части по $x$, к каждой производной от $y$ дописываем $y'$.
+S: $(2x^7)'=14x^6$; $(3y^5)'=15y^4\cdot y'$ — дописали $y'$, потому что $y=y(x)$.
+S: $(5xy)'$ — произведение: $5y+5x\,y'$. Получаем $14x^6+15y^4y'-5y-5xy'=0$.
+S: Слагаемые с $y'$ оставляем слева, остальные — вправо: $y'(15y^4-5x)=5y-14x^6$.
+S: Делим: $y'=\dfrac{5y-14x^6}{15y^4-5x}$.
+R: §2.3
+Q: Демо №2 (приближённые вычисления): $\operatorname{arctg}1{,}02\approx$
+D: Демо №2 · приближённое вычисление
++ $0{,}795$
+- $0{,}785$
+- $1{,}02$
+- $0{,}805$
+E: $f(x+\Delta x)\approx f(x)+f'(x)\Delta x$.
+S: Берём удобную точку $x=1$ (там $\operatorname{arctg}1=\frac\pi4\approx0{,}785$) и $\Delta x=0{,}02$.
+S: $f'(x)=\frac1{1+x^2}$, в точке $1$: $f'(1)=\frac12$.
+S: Подставляем: $0{,}785+\frac12\cdot0{,}02=0{,}785+0{,}01=0{,}795$.
+R: §2.4
+Q: $(x^2\sin x)'=$
++ $2x\sin x+x^2\cos x$
+- $2x\cos x$
+- $2x\sin x-x^2\cos x$
+- $x^2\cos x$
+E: Производная произведения: $(uv)'=u'v+uv'$.
+S: $u=x^2$, $v=\sin x$. Находим $u'=2x$, $v'=\cos x$.
+S: Подставляем в $u'v+uv'$: $2x\cdot\sin x+x^2\cdot\cos x$.
+R: §2.2
+Q: $\big(\ln(x^2+1)\big)'=$
++ $\frac{2x}{x^2+1}$
+- $\frac{1}{x^2+1}$
+- $2x\ln(x^2+1)$
+- $\frac{1}{2x}$
+E: Сложная функция: $\frac{1}{u}\cdot u'$.
+S: Внешняя функция $\ln u$, внутренняя $u=x^2+1$.
+S: Производная внешней: $\frac1u=\frac1{x^2+1}$ (внутренность не трогаем).
+S: Умножаем на производную внутренней $(x^2+1)'=2x$: $\frac{2x}{x^2+1}$.
+R: §2.3
+Q: $(x^x)'=$
++ $x^x(\ln x+1)$
+- $x\cdot x^{x-1}$
+- $x^x\ln x$
+- $x^x$
+E: Логарифмическая производная.
+S: Логарифмируем: $\ln y=x\ln x$.
+S: Дифференцируем: слева $\frac{y'}{y}$, справа $(x\ln x)'=\ln x+x\cdot\frac1x=\ln x+1$.
+S: Переносим $y$ вправо: $y'=y(\ln x+1)=x^x(\ln x+1)$.
+R: §2.3
+Q: Касательная к $y=x^2$ в точке $x_0=1$:
++ $y=2x-1$
+- $y=2x+1$
+- $y=x+1$
+- $y=2x$
+E: $y-f(x_0)=f'(x_0)(x-x_0)$.
+S: $f(x_0)=1^2=1$.
+S: $f'(x)=2x$, $f'(1)=2$.
+S: Подставляем в формулу: $y-1=2(x-1)$, раскрываем: $y=2x-1$.
+R: §2.1
+Q: Экстремумы $f(x)=x^3-12x$:
++ max при $x=-2$ ($f=16$), min при $x=2$ ($f=-16$)
+- min при $x=-2$, max при $x=2$
+- только min при $x=0$
+- экстремумов нет
+E: Знак $f'$: $+,-,+$.
+S: $f'=3x^2-12=0\Rightarrow x=\pm2$ — критические точки.
+S: Проверяем знаки: при $x=-3$: $f'=15>0$; при $x=0$: $-12<0$; при $x=3$: $15>0$.
+S: В $-2$ смена «+»→«−» — максимум, $f(-2)=-8+24=16$. В $2$ смена «−»→«+» — минимум, $f(2)=-16$.
+R: §2.6
+Q: Приближённо $\sqrt{9{,}06}\approx$
++ $3{,}01$
+- $3{,}02$
+- $3{,}06$
+- $3{,}006$
+E: $f(x+\Delta x)\approx f(x)+f'(x)\Delta x$.
+S: Удобная точка $x=9$ (корень извлекается), $\Delta x=0{,}06$.
+S: $f'=\frac{1}{2\sqrt x}$, в точке 9: $\frac16$.
+S: $3+\frac16\cdot0{,}06=3+0{,}01=3{,}01$.
+R: §2.4
+Q: $x=2t-5,\ y=3t^2+4t+1$. Найдите $y'_x$.
++ $3t+2$
+- $6t+4$
+- $\frac{2}{6t+4}$
+- $\frac{6t+4}{2t-5}$
+E: $y'_x=\frac{y'_t}{x'_t}$.
+S: Производная игрека по $t$ — в числитель: $y'_t=6t+4$.
+S: Производная икса по $t$ — в знаменатель: $x'_t=2$.
+S: $\frac{6t+4}{2}=3t+2$.
+R: §2.3
+Q: По правилу Лопиталя $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}=$
++ $\frac12$
+- $0$
+- $1$
+- $2$
+E: Берём производные числителя и знаменателя отдельно.
+S: Тип $[0/0]$. Числитель: $(1-\cos x)'=\sin x$. Знаменатель: $(x^2)'=2x$.
+S: $\lim\frac{\sin x}{2x}=\frac12\cdot1=\frac12$.
+R: §2.5
+Q: В правиле Лопиталя дифференцируют…
++ числитель и знаменатель по отдельности
+- всю дробь по правилу частного
+- только числитель
+- только знаменатель
+E: $\lim\frac fg=\lim\frac{f'}{g'}$ — это не производная дроби!
+S: Сверху пишем $f'$, снизу $g'$ — каждую считаем отдельно.
+S: Правило частного $\frac{u'v-uv'}{v^2}$ здесь не используется.
+R: §2.5
+Q: При переходе через критическую точку $f'$ меняет знак с «+» на «−». Это…
++ локальный максимум
+- локальный минимум
+- точка перегиба
+- экстремума нет
+E: Функция сначала возрастает, потом убывает — вершина «горки».
+S: $f'>0$ — функция растёт, $f'<0$ — падает.
+S: Растёт, потом падает → в точке вершина → максимум.
+R: §2.6
+Q: Если $f''(x)>0$ на интервале, то график…
++ выпуклый вниз («чаша»)
+- выпуклый вверх («горка»)
+- обязательно возрастает
+- имеет перегиб
+E: $f''\ge0$ — выпуклость вниз, $f''\le0$ — вверх.
+S: Пример: $y=x^2$, $y''=2>0$ — это чаша.
+R: §2.6
+Q: Точка перегиба графика $f(x)=x^3-3x^2$:
++ $(1;-2)$
+- $(0;0)$
+- $(2;-4)$
+- $(1;0)$
+E: $f''=0$ и меняет знак.
+S: $f'=3x^2-6x$, $f''=6x-6$.
+S: $f''=0$ при $x=1$; левее $f''<0$, правее $f''>0$ — знак меняется.
+S: Вторую координату берём из самой функции: $f(1)=1-3=-2$.
+R: §2.6
+Q: $(\operatorname{arctg}x)'=$
++ $\frac{1}{1+x^2}$
+- $-\frac{1}{1+x^2}$
+- $\frac{1}{\sqrt{1-x^2}}$
+- $\frac{1}{\cos^2x}$
+E: Таблица производных. Минус — у $\operatorname{arcctg}$.
+S: $\frac1{\sqrt{1-x^2}}$ — это $(\arcsin x)'$, $\frac1{\cos^2x}$ — это $(\operatorname{tg}x)'$.
+R: §2.2
+Q: $y=x^4+5^x-\sin x$. Чему равен $dy$ при $x=0$?
++ $(\ln5-1)\,dx$
+- $(1-\ln5)\,dx$
+- $\ln5\,dx$
+- $0$
+E: $dy=f'(x)\,dx$.
+S: Почленно: $(x^4)'=4x^3$, $(5^x)'=5^x\ln5$, $(\sin x)'=\cos x$.
+S: $dy=(4x^3+5^x\ln5-\cos x)\,dx$.
+S: Подставляем $x=0$: $0+1\cdot\ln5-1$. Получаем $(\ln5-1)\,dx$.
+R: §2.4
+Q: Связь производной и непрерывности:
++ дифференцируемая в точке функция непрерывна в ней
+- непрерывная функция всегда дифференцируема
+- эти свойства никак не связаны
+- у $y=|x|$ в нуле производная равна $0$
+E: Обратное неверно: $|x|$ непрерывна в нуле, но производной там нет.
+S: У $|x|$ в нуле угол: наклон слева $-1$, справа $+1$ — единой касательной нет.
+R: §2.1
+# int
+Q: Демо №1а: $\displaystyle\int_0^1\frac{\operatorname{arctg}^4x-3x}{1+x^2}\,dx=$
+D: Демо №1а
++ $\frac{\pi^5}{5120}-\frac32\ln2$
+- $\frac{\pi^5}{5120}+\frac32\ln2$
+- $\frac{\pi^4}{256}-3\ln2$
+- $\frac{\pi}{4}-\frac32\ln2$
+E: Разбиваем на два интеграла и вносим под знак дифференциала.
+S: Делим на два: $\int_0^1\operatorname{arctg}^4x\cdot\frac{dx}{1+x^2}-3\int_0^1\frac{x\,dx}{1+x^2}$.
+S: Первый: $\frac{dx}{1+x^2}=d(\operatorname{arctg}x)$, получаем $\int u^4du=\frac{u^5}5$, то есть $\frac{\operatorname{arctg}^5x}{5}\Big|_0^1=\frac{(\pi/4)^5}{5}=\frac{\pi^5}{5120}$.
+S: Второй: $x\,dx=\frac12d(1+x^2)$, получаем $\frac32\ln(1+x^2)\Big|_0^1=\frac32\ln2$.
+S: Вычитаем: $\frac{\pi^5}{5120}-\frac32\ln2$.
+R: §3.5, демо а)
+Q: Демо №1б: $\displaystyle\int_0^1\frac{\arcsin^3x+7x}{\sqrt{1-x^2}}\,dx=$
+D: Демо №1б
++ $\frac{\pi^4}{64}+7$
+- $\frac{\pi^4}{64}-7$
+- $\frac{\pi^3}{24}+7$
+- $\frac{\pi^4}{16}+7$
+E: $\frac{dx}{\sqrt{1-x^2}}=d(\arcsin x)$, $\frac{x\,dx}{\sqrt{1-x^2}}=-d\sqrt{1-x^2}$.
+S: Первый: $\int\arcsin^3x\,d(\arcsin x)=\frac{\arcsin^4x}{4}\Big|_0^1=\frac{(\pi/2)^4}{4}=\frac{\pi^4}{64}$.
+S: Второй: $7\int\frac{x\,dx}{\sqrt{1-x^2}}=-7\sqrt{1-x^2}\Big|_0^1=-7(0-1)=7$.
+S: Складываем: $\frac{\pi^4}{64}+7$.
+R: §3.5, демо б)
+Q: Демо №1в: $\displaystyle\int_0^{\pi/10}(2x-1)\cos5x\,dx=$
+D: Демо №1в
++ $\frac{\pi-7}{25}$
+- $\frac{\pi-5}{25}$
+- $\frac{\pi-3}{25}$
+- $\frac{7-\pi}{25}$
+E: По частям, тип 2: многочлен = $u$.
+S: $u=2x-1$, $dv=\cos5x\,dx$. Отсюда $du=2\,dx$, $v=\frac{\sin5x}5$.
+S: $uv\Big|_0^{\pi/10}$: в верхнем пределе $\sin\frac\pi2=1$, получаем $\frac{\pi/5-1}{5}=\frac{\pi-5}{25}$; в нижнем $\sin0=0$.
+S: $-\int v\,du=-\frac25\int_0^{\pi/10}\sin5x\,dx=\frac{2}{25}\cos5x\Big|_0^{\pi/10}=\frac2{25}(0-1)=-\frac2{25}$.
+S: Итог: $\frac{\pi-5}{25}-\frac2{25}=\frac{\pi-7}{25}$.
+R: §3.5, демо в)
+Q: Демо №1г: $\displaystyle\int_0^{\pi/8}(4x-1)\sin4x\,dx=$
+D: Демо №1г
++ $0$
+- $\frac14$
+- $-\frac14$
+- $\frac{\pi}{8}$
+E: По частям, тип 2.
+S: $u=4x-1$, $dv=\sin4x\,dx$, $du=4\,dx$, $v=-\frac{\cos4x}4$.
+S: $uv\Big|_0^{\pi/8}$: сверху $\cos\frac\pi2=0$, получаем $0$; снизу $-\frac{(-1)\cdot1}{4}=\frac14$. Вычитаем: $0-\frac14=-\frac14$.
+S: $-\int v\,du=\int_0^{\pi/8}\cos4x\,dx=\frac{\sin4x}{4}\Big|_0^{\pi/8}=\frac14$.
+S: $-\frac14+\frac14=0$.
+R: §3.5, демо г)
+Q: Демо №1д: $\displaystyle\int_0^4(2x-1)e^{2x}\,dx=$
+D: Демо №1д
++ $3e^8+1$
+- $\frac{7e^8+1}{2}$
+- $3e^8-1$
+- $4e^8$
+E: По частям: $u=2x-1$, $v=\frac{e^{2x}}2$.
+S: $du=2\,dx$, $v=\frac{e^{2x}}{2}$.
+S: $uv\Big|_0^4=\frac{7e^8}{2}-\frac{(-1)\cdot1}{2}=\frac{7e^8+1}2$.
+S: $-\int v\,du=-\int_0^4e^{2x}dx=-\frac{e^{2x}}2\Big|_0^4=-\frac{e^8-1}2$.
+S: $\frac{7e^8+1-e^8+1}{2}=\frac{6e^8+2}2=3e^8+1$.
+R: §3.5, демо д)
+Q: Демо №1е: $\displaystyle\int_0^{e^3}(2x-1)\ln x\,dx=$
+D: Демо №1е
++ $\frac{5e^6-4e^3}{2}$
+- $3e^6-3e^3$
+- $\frac{5e^6+4e^3}{2}$
+- $\frac{e^6}{2}-e^3$
+E: По частям, тип 1: $u=\ln x$.
+S: Логарифм — в $u$: $u=\ln x$, $dv=(2x-1)dx$. Тогда $du=\frac{dx}x$, $v=x^2-x$.
+S: $uv\Big|_0^{e^3}=(e^6-e^3)\cdot3-0$ (у нуля $(x^2-x)\ln x\to0$).
+S: $-\int v\,du=-\int_0^{e^3}\frac{x^2-x}{x}dx=-\int_0^{e^3}(x-1)dx=-\left(\frac{e^6}2-e^3\right)$.
+S: $3e^6-3e^3-\frac{e^6}2+e^3=\frac52e^6-2e^3=\frac{5e^6-4e^3}2$.
+R: §3.5, демо е)
+Q: $\int(3x^2-2x+1)\,dx=$
++ $x^3-x^2+x+C$
+- $6x-2+C$
+- $x^3-x^2+C$
+- $x^3-2x^2+x+C$
+E: Почленно: $\int x^\alpha dx=\frac{x^{\alpha+1}}{\alpha+1}$.
+S: $\int3x^2dx=3\cdot\frac{x^3}3=x^3$; $\int2x\,dx=x^2$; $\int1\,dx=x$.
+S: Собираем и добавляем $+C$.
+R: §3.1
+Q: $\displaystyle\int\frac{dx}{x^2+6x+13}=$
++ $\frac12\operatorname{arctg}\frac{x+3}{2}+C$
+- $\operatorname{arctg}(x+3)+C$
+- $\frac12\operatorname{arctg}\frac{x+6}{2}+C$
+- $\ln|x^2+6x+13|+C$
+E: Выделяем полный квадрат.
+S: $x^2+6x+13=(x+3)^2+4$: половина от $6$ — это $3$, $13-9=4=2^2$.
+S: Таблица: $\int\frac{du}{u^2+a^2}=\frac1a\operatorname{arctg}\frac ua$, где $u=x+3$, $a=2$.
+S: Ответ: $\frac12\operatorname{arctg}\frac{x+3}2+C$.
+R: §3.2, полный квадрат
+Q: $\int x e^x\,dx=$
++ $(x-1)e^x+C$
+- $(x+1)e^x+C$
+- $xe^x+C$
+- $\frac{x^2}{2}e^x+C$
+E: По частям.
+S: $u=x$ (многочлен), $dv=e^xdx$. Тогда $du=dx$, $v=e^x$.
+S: $uv-\int v\,du=xe^x-\int e^xdx=xe^x-e^x+C=(x-1)e^x+C$.
+R: §3.2, по частям
+Q: $\displaystyle\int_0^1(2x+1)\,dx=$
++ $2$
+- $1$
+- $3$
+- $\frac32$
+E: Ньютон–Лейбниц.
+S: Первообразная: $x^2+x$.
+S: Верхний предел минус нижний: $(1+1)-(0+0)=2$.
+R: §3.3
+Q: $\displaystyle\int_0^1 xe^x\,dx=$
++ $1$
+- $e-1$
+- $e$
+- $0$
+E: Первообразная $(x-1)e^x$.
+S: Подставляем $1$: $(1-1)e=0$.
+S: Подставляем $0$: $(0-1)\cdot1=-1$.
+S: $0-(-1)=1$.
+R: §3.3
+Q: Площадь фигуры между $y=x^2$ и $y=2x$:
++ $\frac43$
+- $\frac83$
+- $\frac23$
+- $4$
+E: «Верхняя минус нижняя».
+S: Пересечения: $x^2=2x\Rightarrow x=0$ и $x=2$ — это пределы.
+S: Кто выше на $(0;2)$? При $x=1$: $2x=2>1=x^2$ — прямая выше.
+S: $\int_0^2(2x-x^2)dx=\left(x^2-\frac{x^3}3\right)\Big|_0^2=4-\frac83=\frac43$.
+R: §3.4
+Q: $\int\ln x\,dx=$
++ $x\ln x-x+C$
+- $\frac1x+C$
+- $x\ln x+C$
+- $\frac{\ln^2x}{2}+C$
+E: По частям.
+S: $u=\ln x$, $dv=dx$. Тогда $du=\frac{dx}x$, $v=x$.
+S: $x\ln x-\int x\cdot\frac1x dx=x\ln x-x+C$.
+R: §3.2
+Q: В $\int x^2\cos x\,dx$ по частям за $u$ берём…
++ $x^2$
+- $\cos x$
+- $x^2\cos x$
+- $\sin x$
+E: Тип 2: многочлен × $\cos$.
+S: В $u$ кладём то, что упрощается при дифференцировании: $x^2\to2x\to2$.
+S: Метод применяют 2 раза (степень многочлена 2).
+R: §3.2, три типа
+Q: $\int\operatorname{tg}x\,dx=$
++ $-\ln|\cos x|+C$
+- $\ln|\cos x|+C$
+- $\frac{1}{\cos^2x}+C$
+- $-\operatorname{ctg}x+C$
+E: $\sin x\,dx=-d(\cos x)$.
+S: $\operatorname{tg}x=\frac{\sin x}{\cos x}$.
+S: $\int\frac{-d(\cos x)}{\cos x}=-\ln|\cos x|+C$.
+R: §3.1
+Q: $\displaystyle\int_0^{\pi/2}x\sin x\,dx=$
++ $1$
+- $0$
+- $\frac{\pi}{2}$
+- $-1$
+E: По частям.
+S: $u=x$, $dv=\sin x\,dx$, $du=dx$, $v=-\cos x$.
+S: $-x\cos x\Big|_0^{\pi/2}=0$, потому что $\cos\frac\pi2=0$.
+S: $+\int_0^{\pi/2}\cos x\,dx=\sin x\Big|_0^{\pi/2}=1$.
+R: §3.3
+Q: $\displaystyle\int\frac{12x+7}{6x^2+7x+2}\,dx=$
++ $\ln|6x^2+7x+2|+C$
+- $(12x+7)\ln|6x^2+7x+2|+C$
+- $\frac{1}{6x^2+7x+2}+C$
+- $\operatorname{arctg}(6x^2+7x+2)+C$
+E: Числитель — производная знаменателя.
+S: $(6x^2+7x+2)'=12x+7$, поэтому $(12x+7)dx=d(6x^2+7x+2)$.
+S: $\int\frac{du}{u}=\ln|u|+C$.
+R: §3.2, под знак дифференциала
+Q: При замене переменной в определённом интеграле…
++ пересчитываем пределы и к $x$ не возвращаемся
+- пределы не меняем
+- пересчитываем пределы и возвращаемся к $x$
+- добавляем $+C$
+E: Новые пределы — значения $t$ при $x=a$ и $x=b$.
+S: Пишем «в столбик»: $t=\dots$, $dt=\dots$, $x=a\Rightarrow t=\dots$, $x=b\Rightarrow t=\dots$.
+S: Считаем интеграл по $t$ с новыми пределами — это и есть ответ.
+R: §3.3
+Q: $\int\cos3x\,dx=$
++ $\frac13\sin3x+C$
+- $3\sin3x+C$
+- $\sin3x+C$
+- $-\frac13\sin3x+C$
+E: $d(3x)=3\,dx$.
+S: Нужно $d(3x)$, а у нас $dx$: $dx=\frac13d(3x)$.
+S: $\frac13\int\cos3x\,d(3x)=\frac13\sin3x+C$.
+R: §3.2
+# mat
+Q: Демо №4 (№ 2.7а): $\begin{vmatrix}0&3&0&1\\7&1&2&-2\\5&-5&0&0\\-4&-6&0&-2\end{vmatrix}=$
+D: Демо №4 · определитель 4×4
++ $40$
+- $-40$
+- $20$
+- $-20$
+E: Раскладываем по 3-му столбцу — там одно ненулевое число.
+S: В 3-м столбце только $2$, на месте (строка 2, столбец 3). Знак $(-1)^{2+3}=-$.
+S: Вычёркиваем 2-ю строку и 3-й столбец: $-2\cdot\begin{vmatrix}0&3&1\\5&-5&0\\-4&-6&-2\end{vmatrix}$.
+S: Определитель 3×3 по первой строке: $0-3\cdot(5\cdot(-2)-0)+1\cdot(-30-20)=30-50=-20$.
+S: $-2\cdot(-20)=40$.
+R: П.1, пример 1
+Q: Демо №4 (тип): $\begin{vmatrix}3&2&0&1\\-3&5&0&4\\0&3&0&3\\2&-4&2&0\end{vmatrix}=$
+D: Демо №4 · определитель 4×4
++ $-36$
+- $36$
+- $18$
+- $-18$
+E: Раскладываем по 3-му столбцу.
+S: В 3-м столбце одно ненулевое: $2$ на месте $(4;3)$, знак $(-1)^{4+3}=-$.
+S: Вычёркиваем 4-ю строку и 3-й столбец: $\begin{vmatrix}3&2&1\\-3&5&4\\0&3&3\end{vmatrix}=3\cdot3-2\cdot(-9)+1\cdot(-9)=18$.
+S: $-2\cdot18=-36$.
+R: §4.3, П.1
+Q: Демо №4 (тип): $\begin{vmatrix}1&2&1&3\\2&5&3&7\\3&7&6&11\\1&3&4&8\end{vmatrix}=$
+D: Демо №4 · определитель 4×4
++ $6$
+- $12$
+- $-6$
+- $0$
+E: Создаём нули единицей в углу.
+S: Из 2-й строки вычитаем $2\times$1-ю, из 3-й — $3\times$1-ю, из 4-й — 1-ю. Определитель не меняется.
+S: Первый столбец: $1,0,0,0$. Раскладываем по нему: $\begin{vmatrix}1&1&1\\1&3&2\\1&3&5\end{vmatrix}$.
+S: Ещё раз вычитаем 1-ю строку из 2-й и 3-й: $\begin{vmatrix}2&1\\2&4\end{vmatrix}=8-2=6$.
+R: §4.3, П.1
+Q: Демо №5 (тип): обратная к $A=\begin{pmatrix}1&2&3\\0&1&4\\5&6&0\end{pmatrix}$:
+D: Демо №5 · обратная матрица
++ $\begin{pmatrix}-24&18&5\\20&-15&-4\\-5&4&1\end{pmatrix}$
+- $\begin{pmatrix}-24&20&-5\\18&-15&4\\5&-4&1\end{pmatrix}$
+- $\begin{pmatrix}24&-18&-5\\-20&15&4\\5&-4&-1\end{pmatrix}$
+- $\begin{pmatrix}0&6&5\\4&1&0\\3&2&1\end{pmatrix}$
+E: $(A|E)\sim(E|A^{-1})$.
+S: Приписываем справа $E$ и делаем $III-5I$, потом $III+4II$: слева появляется треугольник, $\det A=1$.
+S: Обратный ход: $II-4III$, $I-3III$, затем $I-2II$ — слева $E$.
+S: Справа читаем $A^{-1}$. Второй вариант — та же матрица, но транспонированная: частая ошибка, если забыть транспонировать матрицу дополнений.
+S: Проверка: первая строка $A$ на первый столбец $A^{-1}$: $-24+40-15=1$.
+R: §4.4, способ 2
+Q: Демо №5 (тип): $AXB=C$, где $A=\begin{pmatrix}1&1\\0&-1\end{pmatrix}$, $B=\begin{pmatrix}-1&0\\1&-1\end{pmatrix}$, $C=\begin{pmatrix}-2&-1\\-1&1\end{pmatrix}$. $X=$
+D: Демо №5 · матричное уравнение
++ $\begin{pmatrix}3&0\\0&1\end{pmatrix}$
+- $\begin{pmatrix}1&0\\0&3\end{pmatrix}$
+- $\begin{pmatrix}-3&0\\1&-1\end{pmatrix}$
+- $\begin{pmatrix}3&1\\0&1\end{pmatrix}$
+E: $X=A^{-1}CB^{-1}$.
+S: $A$ стоит слева — умножаем слева на $A^{-1}$; $B$ справа — умножаем справа на $B^{-1}$.
+S: $A^{-1}=\begin{pmatrix}1&1\\0&-1\end{pmatrix}$, $B^{-1}=\begin{pmatrix}-1&0\\-1&-1\end{pmatrix}$.
+S: $A^{-1}C=\begin{pmatrix}-3&0\\1&-1\end{pmatrix}$, затем умножаем на $B^{-1}$ справа: $\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
+R: §4.4, задача из лекции
+Q: $A$ — матрица $3\times3$, $B$ — $3\times2$. Произведение $AB$ имеет размер…
++ $3\times2$
+- $2\times3$
+- $3\times3$
+- не определено
+E: $(m\times n)(n\times k)=m\times k$.
+S: Внутренние числа $3$ и $3$ совпадают — умножать можно.
+S: Внешние числа дают размер: $3\times2$.
+R: §4.1
+Q: $\begin{vmatrix}1&2\\3&4\end{vmatrix}=$
++ $-2$
+- $2$
+- $10$
+- $-10$
+E: Главная диагональ минус побочная.
+S: $1\cdot4-2\cdot3=4-6=-2$.
+R: §4.3
+Q: Ранг $\begin{pmatrix}1&2&3\\2&4&6\\1&2&3\end{pmatrix}$ равен…
++ $1$
+- $2$
+- $3$
+- $0$
+E: Все строки пропорциональны первой.
+S: $II-2I=(0,0,0)$, $III-I=(0,0,0)$.
+S: Одна ненулевая строка — ранг 1.
+R: §4.2
+Q: Обратная к $\begin{pmatrix}2&1\\5&3\end{pmatrix}$:
++ $\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$
+- $\begin{pmatrix}3&-5\\-1&2\end{pmatrix}$
+- $\begin{pmatrix}-3&1\\5&-2\end{pmatrix}$
+- $\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$
+E: Формула для 2×2.
+S: $\det=2\cdot3-1\cdot5=1$.
+S: Элементы главной диагонали меняем местами ($2\leftrightarrow3$), у побочной меняем знак ($1\to-1$, $5\to-5$).
+S: Делим на $\det=1$ — ничего не меняется.
+R: §4.4
+Q: Решение матричного уравнения $AX=C$:
++ $X=A^{-1}C$
+- $X=CA^{-1}$
+- $X=C/A$
+- $X=A^{-1}CA$
+E: $A^{-1}$ ставим с той же стороны, где стоит $A$.
+S: $A$ слева от $X$, поэтому умножаем обе части слева: $A^{-1}AX=A^{-1}C$.
+S: $A^{-1}A=E$, $EX=X$.
+R: §4.4
+Q: $X\begin{pmatrix}1&2\\3&5\end{pmatrix}=\begin{pmatrix}1&0\\2&1\end{pmatrix}$. Найдите $X$.
++ $\begin{pmatrix}-5&2\\-7&3\end{pmatrix}$
+- $\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$
+- $\begin{pmatrix}-1&2\\1&-1\end{pmatrix}$
+- $\begin{pmatrix}5&-2\\7&-3\end{pmatrix}$
+E: $X=CA^{-1}$ — $A$ стоит справа.
+S: $\det A=5-6=-1$; $A^{-1}=\frac1{-1}\begin{pmatrix}5&-2\\-3&1\end{pmatrix}=\begin{pmatrix}-5&2\\3&-1\end{pmatrix}$.
+S: $C\cdot A^{-1}$: строка $(1,0)$ даёт $(-5,2)$; строка $(2,1)$ даёт $(-10+3,\ 4-1)=(-7,3)$.
+R: §4.4
+Q: $(AB)^{-1}=$
++ $B^{-1}A^{-1}$
+- $A^{-1}B^{-1}$
+- $A^{-1}+B^{-1}$
+- $(BA)^{T}$
+E: Порядок меняется.
+S: Проверка: $AB\cdot B^{-1}A^{-1}=A(BB^{-1})A^{-1}=AA^{-1}=E$.
+R: §4.4
+Q: При перестановке двух строк определитель…
++ меняет знак
+- не меняется
+- становится нулём
+- умножается на $2$
+E: А прибавление к строке другой строки, умноженной на число, определитель не меняет.
+S: Пример: $\begin{vmatrix}1&2\\3&4\end{vmatrix}=-2$, $\begin{vmatrix}3&4\\1&2\end{vmatrix}=2$.
+R: §4.3, свойства
+Q: Определитель треугольной матрицы равен…
++ произведению элементов главной диагонали
+- сумме элементов главной диагонали
+- нулю
+- произведению элементов побочной диагонали
+E: Поэтому удобно приводить к треугольному виду.
+S: Раскладываем по первому столбцу снова и снова — каждый раз остаётся один диагональный элемент.
+R: §4.3
+Q: $\begin{vmatrix}2&1&-1\\-1&3&-2\\1&-3&1\end{vmatrix}=$
++ $-7$
+- $7$
+- $-5$
+- $15$
+E: Разложение по первой строке.
+S: $2\cdot\begin{vmatrix}3&-2\\-3&1\end{vmatrix}=2(3-6)=-6$.
+S: $-1\cdot\begin{vmatrix}-1&-2\\1&1\end{vmatrix}=-(-1+2)=-1$.
+S: $+(-1)\cdot\begin{vmatrix}-1&3\\1&-3\end{vmatrix}=-(3-3)=0$. Сумма: $-7$.
+R: §4.3
+Q: Алгебраическое дополнение $A_{23}$ связано с минором $M_{23}$ так:
++ $A_{23}=-M_{23}$
+- $A_{23}=M_{23}$
+- $A_{23}=\frac{1}{M_{23}}$
+- $A_{23}=2M_{23}$
+E: $A_{ij}=(-1)^{i+j}M_{ij}$.
+S: $2+3=5$ — нечётное, значит знак «−» (на «шахматке» эта клетка минусовая).
+R: §4.3
+Q: Если две строки определителя пропорциональны, то он…
++ равен нулю
+- меняет знак
+- равен произведению коэффициентов
+- не определён
+E: Строки линейно зависимы.
+S: Вычитаем из одной строки другую, умноженную на коэффициент, и получаем нулевую строку, а значит $\det=0$.
+R: §4.3
+Q: Для многочлена $P(x)=4x^2-3x+2$ значение $P(A)$ — это…
++ $4A^2-3A+2E$
+- $4A^2-3A+2$
+- $4A^2-3A$
+- $(4A-3)(A+2)$
+E: Свободный член умножается на $E$.
+S: К матрице нельзя прибавить число, поэтому $2\to2E$.
+R: §4.2, многочлен от матрицы
+# sys
+Q: Демо №6: решите методом Крамера $\begin{cases}2x+3y=5\\4x-y=3\end{cases}$
+D: Демо №6 · Крамер
++ $x=1,\ y=1$
+- $x=2,\ y=\frac13$
+- $x=-1,\ y=1$
+- $x=1,\ y=-1$
+E: $x=\frac{\Delta_x}{\Delta}$, $y=\frac{\Delta_y}{\Delta}$.
+S: Главный определитель из коэффициентов: $\Delta=\begin{vmatrix}2&3\\4&-1\end{vmatrix}=-2-12=-14\ne0$.
+S: $\Delta_x$: 1-й столбец заменяем на свободные члены $(5;3)$: $\begin{vmatrix}5&3\\3&-1\end{vmatrix}=-5-9=-14$.
+S: $\Delta_y$: 2-й столбец заменяем на $(5;3)$: $\begin{vmatrix}2&5\\4&3\end{vmatrix}=6-20=-14$.
+S: $x=\frac{-14}{-14}=1$, $y=1$. Проверка: $2+3=5$, $4-1=3$.
+R: §4.5, пример 2
+Q: Демо №7 (тип): $\begin{cases}x_1+x_2+x_3+x_4=1\\x_1+2x_2-2x_3-2x_4=1\\2x_1+3x_2-x_3-x_4=2\end{cases}$. Что получится?
+D: Демо №7 · исследование системы
++ ранги $=2<4$: бесконечно много решений, 2 свободных неизвестных
+- ранги $=3$: единственное решение
+- $\operatorname{rang}A\ne\operatorname{rang}(A|B)$: решений нет
+- ранги $=2$: единственное решение
+E: Гаусс по расширенной матрице.
+S: $II-I$, $III-2I$: строки $(0,1,-3,-3|0)$ и $(0,1,-3,-3|0)$.
+S: $III-II$ даёт нулевую строку. Остаются 2 ненулевые строки: $r(A)=r(A|B)=2$.
+S: $r=2<n=4$ — совместная неопределённая; свободных $4-2=2$ ($x_3=C_1$, $x_4=C_2$).
+S: Общее решение: $x_2=3C_1+3C_2$, $x_1=1-4C_1-4C_2$.
+R: §4.5, пример 3
+Q: Демо №7 (тип): ФСР однородной системы с той же матрицей — это…
+D: Демо №7 · ФСР
++ $X_1=(-4;3;1;0)^T,\ X_2=(-4;3;0;1)^T$
+- $X_1=(1;0;0;0)^T$
+- $X_1=(1;-4;3;0)^T,\ X_2=(1;-4;0;3)^T$
+- $X_1=(-4;3;1;1)^T$
+E: Свободным неизвестным по очереди даём $(1,0)$ и $(0,1)$.
+S: Однородная: $x_2=3x_3+3x_4$, $x_1=-4x_3-4x_4$.
+S: $x_3=1, x_4=0$: $x_2=3$, $x_1=-4$, получаем $X_1=(-4;3;1;0)$.
+S: $x_3=0, x_4=1$: получаем $X_2=(-4;3;0;1)$. Векторов $n-r=2$.
+R: §4.5, однородные системы
+Q: Демо №8 (тип): собственные значения $A=\begin{pmatrix}1&0&1\\0&1&0\\1&0&1\end{pmatrix}$
+D: Демо №8 · собственные значения
++ $0,\ 1,\ 2$
+- $1,\ 1,\ 1$
+- $0,\ 2,\ 2$
+- $-1,\ 1,\ 2$
+E: $\det(A-\lambda E)=0$.
+S: Вычитаем $\lambda$ только из диагонали и раскладываем по 2-й строке: $(1-\lambda)\big[(1-\lambda)^2-1\big]$.
+S: $(1-\lambda)^2-1=\lambda^2-2\lambda=\lambda(\lambda-2)$.
+S: Корни: $\lambda=1$, $\lambda=0$, $\lambda=2$. Проверка: $0+1+2=3=\operatorname{tr}A$.
+R: §4.6, пример 2
+Q: Демо №8 (тип): для той же матрицы собственный вектор при $\lambda=2$:
+D: Демо №8 · собственный вектор
++ $(1;0;1)$
+- $(-1;0;1)$
+- $(0;1;0)$
+- $(2;0;2)$ и только он
+E: Решаем $(A-2E)X=0$.
+S: $A-2E=\begin{pmatrix}-1&0&1\\0&-1&0\\1&0&-1\end{pmatrix}$.
+S: Из 1-й строки $x_1=x_3$, из 2-й $x_2=0$; $x_3=C$ — свободная.
+S: $X=C(1;0;1)$. Вектор $(-1;0;1)$ — для $\lambda=0$, $(0;1;0)$ — для $\lambda=1$.
+R: §4.6, пример 2
+Q: Теорема Кронекера–Капелли: система совместна $\iff$…
++ $\operatorname{rang}A=\operatorname{rang}(A|B)$
+- $\det A\ne0$
+- $\operatorname{rang}A=n$
+- $B=0$
+E: Ранг матрицы = ранг расширенной.
+S: Совпали и $=n$ — единственное решение; совпали и $\lt n$ — бесконечно много; не совпали — нет решений.
+R: §4.5
+Q: $\operatorname{rang}A=\operatorname{rang}(A|B)=r\lt n$. Система…
++ имеет бесконечно много решений
+- имеет единственное решение
+- несовместна
+- имеет ровно $n-r$ решений
+E: $n-r$ — это число <i>свободных неизвестных</i>, а не решений.
+S: Свободным неизвестным можно дать любые значения $C_1,C_2,\dots$ — решений бесконечно много.
+R: §4.5
+Q: Решите методом Крамера: $\begin{cases}3x+2y=8\\x-y=1\end{cases}$
++ $x=2,\ y=1$
+- $x=1,\ y=2$
+- $x=3,\ y=2$
+- $x=-2,\ y=-1$
+E: $x_j=\Delta_j/\Delta$.
+S: $\Delta=\begin{vmatrix}3&2\\1&-1\end{vmatrix}=-3-2=-5$.
+S: $\Delta_x=\begin{vmatrix}8&2\\1&-1\end{vmatrix}=-10$, $\Delta_y=\begin{vmatrix}3&8\\1&1\end{vmatrix}=-5$.
+S: $x=\frac{-10}{-5}=2$, $y=\frac{-5}{-5}=1$.
+R: §4.5, Крамер
+Q: В правиле Крамера определитель $\Delta_j$ получается из $\Delta$…
++ заменой $j$-го столбца столбцом свободных членов
+- заменой $j$-й строки свободными членами
+- вычёркиванием $j$-го столбца
+- умножением $j$-го столбца на $x_j$
+E: Работает только при $\Delta\ne0$.
+S: Свободные члены (то, что справа от «=») встают на место столбца коэффициентов при $x_j$.
+R: §4.5
+Q: Сколько векторов в ФСР однородной системы с 5 неизвестными и рангом 2?
++ $3$
+- $2$
+- $5$
+- $7$
+E: $n-r$.
+S: $n=5$ неизвестных, $r=2$ — базисных, остальные $5-2=3$ свободные, по вектору на каждую.
+R: §4.5, однородные системы
+Q: В ступенчатой расширенной матрице появилась строка $(0\ 0\ 0\ |\ 5)$. Значит…
++ система несовместна
+- бесконечно много решений
+- единственное решение
+- эту строку можно просто вычеркнуть
+E: Это уравнение $0=5$.
+S: Слева ноль строк ранга не добавляет, а с правым столбцом ранг больше на 1: $\operatorname{rang}A\lt\operatorname{rang}(A|B)$.
+R: §4.5, Гаусс
+Q: Однородная система $n\times n$ имеет ненулевые решения $\iff$…
++ $\det A=0$
+- $\det A\ne0$
+- $\operatorname{rang}A=n$
+- всегда
+E: При $\det A\ne0$ решение одно — нулевое.
+S: Нужны свободные неизвестные, то есть $r\lt n$, а это для квадратной матрицы и значит $\det A=0$.
+R: §4.5
+Q: Общее решение неоднородной системы — это…
++ частное решение неоднородной + общее решение однородной
+- сумма всех векторов ФСР
+- только частное решение
+- общее решение однородной
+E: $X_{\text{н}}=X_{\text{ч}}+C_1X_1+\dots+C_{n-r}X_{n-r}$.
+S: Частное решение получаем, положив все свободные $=0$.
+S: К нему прибавляем комбинацию векторов ФСР.
+R: §4.5
+Q: Собственные значения ищут из уравнения…
++ $\det(A-\lambda E)=0$
+- $\det A=\lambda$
+- $AX=0$
+- $A-\lambda=0$
+E: $\lambda$ вычитается только из диагональных элементов.
+S: $AX=\lambda X\Rightarrow(A-\lambda E)X=0$ — однородная система; ненулевое решение есть только при $\det=0$.
+R: §4.6
+Q: Собственные значения $\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$:
++ $1$ и $3$
+- $2$ и $2$
+- $-1$ и $3$
+- $0$ и $4$
+E: $(2-\lambda)^2-1=0$.
+S: $\begin{vmatrix}2-\lambda&-1\\-1&2-\lambda\end{vmatrix}=(2-\lambda)^2-1$.
+S: $2-\lambda=\pm1\Rightarrow\lambda=1$ или $3$.
+S: Проверка: $1+3=4=\operatorname{tr}A$, $1\cdot3=3=\det A$.
+R: §4.6
+Q: Собственные значения $\begin{pmatrix}1&3\\5&-1\end{pmatrix}$:
++ $\pm4$
+- $1$ и $-1$
+- $\pm\sqrt{14}$
+- $3$ и $5$
+E: $\lambda^2-16=0$.
+S: $(1-\lambda)(-1-\lambda)-3\cdot5=\lambda^2-1-15$.
+S: $\lambda^2=16$, $\lambda=\pm4$.
+R: §4.6, пример 1
+Q: Для $A=\begin{pmatrix}1&3\\5&-1\end{pmatrix}$ вектор $(1;1)$ — собственный. Ему соответствует $\lambda=$
++ $4$
+- $-4$
+- $1$
+- $2$
+E: Умножаем $A$ на вектор.
+S: $A\binom11=\binom{1+3}{5-1}=\binom44=4\binom11$.
+R: §4.6
+Q: Сумма собственных значений матрицы равна…
++ следу $\operatorname{tr}A$ (сумме диагонали)
+- $\det A$
+- рангу $A$
+- нулю
+E: А их произведение равно $\det A$.
+S: Используйте это как проверку после решения характеристического уравнения.
+R: §4.6
+Q: Может ли нулевой вектор быть собственным?
++ нет, по определению собственный вектор ненулевой
+- да, для любого $\lambda$
+- да, только при $\lambda=0$
+- да, если $\det A=0$
+E: $A\vec0=\lambda\vec0$ верно для любого $\lambda$ — смысла нет.
+S: Поэтому в ответ пишут $C\cdot(\dots)$, где $C\ne0$.
+R: §4.6
+# fnp
+Q: Демо №2 (тип): $z=e^{xy}+\ln(x+y)$. Найдите $z'_x$.
+D: Демо №2 · частные производные
++ $ye^{xy}+\dfrac{1}{x+y}$
+- $xe^{xy}+\dfrac{1}{x+y}$
+- $e^{xy}+\dfrac{1}{x}$
+- $xye^{xy}+\dfrac{1}{x+y}$
+E: $y$ — число, дифференцируем по $x$.
+S: $(e^{xy})'_x=e^{xy}\cdot(xy)'_x=e^{xy}\cdot y$.
+S: $(\ln(x+y))'_x=\frac1{x+y}\cdot(x+y)'_x=\frac1{x+y}\cdot1$.
+S: По $y$ было бы $xe^{xy}+\frac1{x+y}$ — это второй вариант.
+R: П.2, пример 2
+Q: Демо №2 (тип): $z=x^2y+y^3$. Найдите $z'_x$.
+D: Демо №2 · частные производные
++ $2xy$
+- $x^2+3y^2$
+- $2xy+3y^2$
+- $2x+3y^2$
+E: $y$ считаем постоянной.
+S: $(x^2y)'_x=y\cdot2x$ — $y$ выносим как число.
+S: $(y^3)'_x=0$ — это константа относительно $x$.
+R: П.2
+Q: Демо №2 (тип): производная $z=x^2+y^2$ в точке $M(1;2)$ по направлению $\vec l=(3;4)$:
+D: Демо №2 · производная по направлению
++ $\frac{22}{5}$
+- $22$
+- $10$
+- $\frac{11}{5}$
+E: $\operatorname{grad}z\cdot\frac{\vec l}{|\vec l|}$.
+S: $z'_x=2x$, $z'_y=2y$; в точке $M$: $\operatorname{grad}z=(2;4)$.
+S: $|\vec l|=\sqrt{9+16}=5$, единичный вектор: $\left(\frac35;\frac45\right)$.
+S: Скалярное произведение: $2\cdot\frac35+4\cdot\frac45=\frac{6+16}5=\frac{22}5$.
+R: П.2
+Q: Демо №2 (тип): приближённо $1{,}03^{2{,}02}\approx$
+D: Демо №2 · приближённые вычисления
++ $1{,}06$
+- $1{,}03$
+- $1{,}6$
+- $1{,}02$
+E: $f(x+\Delta x,y+\Delta y)\approx f+f'_x\Delta x+f'_y\Delta y$.
+S: $f=x^y$, точка $(1;2)$, $\Delta x=0{,}03$, $\Delta y=0{,}02$; $f(1;2)=1$.
+S: $f'_x=yx^{y-1}=2$; $f'_y=x^y\ln x=0$ (так как $\ln1=0$).
+S: $1+2\cdot0{,}03+0\cdot0{,}02=1{,}06$.
+R: П.2
+Q: Демо №3 (тип): стационарная точка $z=x^2+xy+y^2-3x-6y$:
+D: Демо №3 · экстремум
++ $(0;3)$, минимум $z=-9$
+- $(3;0)$, минимум $z=-9$
+- $(0;3)$, максимум $z=9$
+- $(1;2)$, седло
+E: $z'_x=z'_y=0$, затем $\Delta=AC-B^2$.
+S: $z'_x=2x+y-3=0$, $z'_y=x+2y-6=0$. Из системы получаем $x=0$, $y=3$.
+S: $A=z''_{xx}=2$, $B=z''_{xy}=1$, $C=z''_{yy}=2$; $\Delta=2\cdot2-1^2=3>0$.
+S: $\Delta>0$ и $A>0$ — минимум. $z(0;3)=9-18=-9$.
+R: П.2, пример 1
+Q: Демо №3 (тип): $z=x^3+y^2-3x+4y$. Что в точке $(-1;-2)$?
+D: Демо №3 · экстремум
++ седло, экстремума нет
+- минимум
+- максимум
+- нужно доп. исследование
+E: $\Delta\lt0$.
+S: $z''_{xx}=6x$, в точке: $A=-6$; $B=0$; $C=2$.
+S: $\Delta=(-6)\cdot2-0=-12\lt0$ — экстремума нет. А в точке $(1;-2)$: $A=6$, $\Delta=12>0$ — минимум.
+R: П.2, пример 2
+Q: Демо №3 (тип): $f=x^2+2y^2+z^2-2x+4y$. Экстремум:
+D: Демо №3 · три переменные
++ минимум в $(1;-1;0)$, $f=-3$
+- максимум в $(1;-1;0)$, $f=3$
+- минимум в $(-1;1;0)$, $f=-3$
+- экстремума нет
+E: Критерий Сильвестра для матрицы Гессе.
+S: $f'_x=2x-2$, $f'_y=4y+4$, $f'_z=2z$ — все $=0$: $(1;-1;0)$.
+S: $H=\operatorname{diag}(2;4;2)$, главные миноры $2,\ 8,\ 16$ — все $>0$, значит это минимум.
+S: $f=1+2-2-4=-3$.
+R: П.2
+Q: Полный дифференциал $z=x^3y^2$:
++ $3x^2y^2\,dx+2x^3y\,dy$
+- $3x^2\,dx+2y\,dy$
+- $6x^2y\,dx\,dy$
+- $3x^2y^2\,dx$
+E: $dz=z'_x\,dx+z'_y\,dy$.
+S: $z'_x=3x^2y^2$ — ставим перед $dx$.
+S: $z'_y=2x^3y$ — ставим перед $dy$.
+R: П.2
+Q: В стационарной точке $\Delta=AC-B^2>0$ и $A>0$. Это…
++ минимум
+- максимум
+- седло, экстремума нет
+- нужно доп. исследование
+E: $A>0$ — «чаша».
+S: $\Delta>0$ — экстремум есть; знак $A$ решает: $A>0$ — min, $A\lt0$ — max.
+R: П.2, экстремум
+Q: $\Delta=AC-B^2\lt0$ в стационарной точке. Это…
++ экстремума нет (седло)
+- минимум
+- максимум
+- нужно доп. исследование
+E: При $\Delta=0$ — дополнительное исследование.
+S: Седло: в одном направлении функция растёт, в другом падает.
+R: П.2
+Q: Градиент функции указывает…
++ направление наибольшего роста функции
+- направление наибольшего убывания
+- направление, где функция постоянна
+- на точку минимума
+E: Наибольшая скорость роста равна $|\operatorname{grad}z|$.
+S: Убывает быстрее всего в направлении $-\operatorname{grad}z$.
+R: П.2
+Q: Производная неявной функции $F(x,y)=0$:
++ $y'=-\dfrac{F'_x}{F'_y}$
+- $y'=\dfrac{F'_x}{F'_y}$
+- $y'=-\dfrac{F'_y}{F'_x}$
+- $y'=F'_x\cdot F'_y$
+E: Минус и $F'_x$ сверху.
+S: Сверху производная по той переменной, «по которой дифференцируем» ($x$), снизу — по искомой функции ($y$).
+R: П.2
+Q: Касательная плоскость к $z=x^2+y^2$ в точке $(1;1;2)$:
++ $2x+2y-z-2=0$
+- $2x+2y-z=0$
+- $x+y-z=0$
+- $2x+2y+z-6=0$
+E: $z-z_0=f'_x(x-x_0)+f'_y(y-y_0)$.
+S: $f'_x=2x=2$, $f'_y=2y=2$ в точке.
+S: $z-2=2(x-1)+2(y-1)$, переносим всё влево: $2x+2y-z-2=0$.
+R: П.2
+Q: Смешанные производные $z''_{xy}$ и $z''_{yx}$ (при непрерывных вторых производных)…
++ равны
+- противоположны по знаку
+- всегда равны нулю
+- связаны соотношением $z''_{xy}=2z''_{yx}$
+E: Например, у $z=x^3y^2$: $z''_{xy}=z''_{yx}=6x^2y$.
+S: $z'_x=3x^2y^2$, затем по $y$: $6x^2y$. $z'_y=2x^3y$, затем по $x$: $6x^2y$ — совпали.
+R: П.2
+Q: $z=x^2+y^2$, $x=\cos t$, $y=\sin t$. Тогда $\frac{dz}{dt}=$
++ $0$
+- $1$
+- $2\cos t$
+- $-2\sin t\cos t$
+E: $z'_xx'_t+z'_yy'_t$.
+S: $z'_x=2x$, $x'_t=-\sin t$; $z'_y=2y$, $y'_t=\cos t$.
+S: $2\cos t(-\sin t)+2\sin t\cos t=0$. И правда: $z=\cos^2t+\sin^2t\equiv1$.
+R: П.2, цепное правило
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const CAT=`<svg viewBox="0 0 132 96" aria-hidden="true">
+<g class="tail"><path d="M30 56C12 52 6 34 16 20" fill="none" stroke="#2a1830" stroke-width="12" stroke-linecap="round"/><path d="M30 56C12 52 6 34 16 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+<g class="legs"><rect class="l1" x="34" y="60" width="11" height="25" rx="5.5"/><rect class="l2" x="47" y="60" width="11" height="25" rx="5.5"/><rect class="l1" x="68" y="60" width="11" height="25" rx="5.5"/><rect class="l2" x="81" y="60" width="11" height="25" rx="5.5"/></g>
+<ellipse cx="62" cy="56" rx="35" ry="20" fill="#fff" stroke="#2a1830" stroke-width="3"/>
+<ellipse cx="58" cy="50" rx="14" ry="6" fill="#ffd6e8"/>
+<polygon points="82,30 84,5 99,21" fill="#fff" stroke="#2a1830" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="102,20 117,5 119,32" fill="#fff" stroke="#2a1830" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="86,25 87,13 94,21" fill="#ff9ccb"/><polygon points="106,20 114,12 115,27" fill="#ff9ccb"/>
+<circle cx="101" cy="41" r="23" fill="#fff" stroke="#2a1830" stroke-width="3"/>
+<ellipse cx="94" cy="40" rx="3.6" ry="4.6" fill="#2a1830"/><ellipse cx="109" cy="40" rx="3.6" ry="4.6" fill="#2a1830"/>
+<circle cx="95.3" cy="38.3" r="1.3" fill="#fff"/><circle cx="110.3" cy="38.3" r="1.3" fill="#fff"/>
+<circle cx="88" cy="49" r="4.5" fill="#ffb3d1"/><circle cx="117" cy="48" r="4.5" fill="#ffb3d1"/>
+<path d="M99 47h5l-2.5 3z" fill="#ff4f93"/><path d="M101.5 50q-1 4-5 2M101.5 50q1 4 5 2" fill="none" stroke="#2a1830" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M121 46l10-3M121 50l10 1M82 47l-9-2M82 51l-9 1" stroke="#2a1830" stroke-width="1.5" stroke-linecap="round"/>
+<g transform="translate(83 22) rotate(-25)"><path d="M0 0C-6-11-17-10-17-1s11 11 17 1z" fill="#ff7eb3" stroke="#d6336c" stroke-width="2"/><path d="M0 0C6-11 17-10 17-1S6 10 0 0z" fill="#ff7eb3" stroke="#d6336c" stroke-width="2"/><circle r="4" fill="#ff4f93" stroke="#d6336c" stroke-width="2"/></g>
+<path d="M77 62q8 6 16 0" fill="none" stroke="#ff4f93" stroke-width="4" stroke-linecap="round"/><polygon points="85,64 86.6,68 91,68 87.6,70.6 89,75 85,72.4 81,75 82.4,70.6 79,68 83.4,68" fill="#ffd23f" stroke="#c98a00" stroke-width="1"/>
+</svg>`;
+const FISH=`<svg viewBox="0 0 92 58" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#ffe082"/><stop offset="1" stop-color="#ff9a62"/></linearGradient></defs>
+<path d="M24 29L4 12Q11 29 4 46Z" fill="url(#fg)" stroke="#2a1830" stroke-width="3" stroke-linejoin="round"/>
+<path d="M42 13Q52 1 62 13" fill="#ffb347" stroke="#2a1830" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="50" cy="29" rx="29" ry="18" fill="url(#fg)" stroke="#2a1830" stroke-width="3"/>
+<polygon points="46,21 47.9,26.6 53.2,26.8 49,30 50.5,35.5 46,32.3 41.5,35.5 43,30 38.8,26.8 44.1,26.6" fill="#fff"/>
+<circle cx="66" cy="25" r="4.5" fill="#2a1830"/><circle cx="67.4" cy="23.6" r="1.5" fill="#fff"/>
+<path d="M72 35q4 2.5 6-1" fill="none" stroke="#2a1830" stroke-width="2" stroke-linecap="round"/><circle cx="62" cy="33" r="3" fill="#ff9ccb"/></svg>`;
+const CASTLE=`<svg class="castle" viewBox="0 0 200 120" aria-hidden="true"><path d="M20 120V60h14V45l9-15 9 15v15h20V30l14-24 14 24v30h20V45l9-15 9 15v15h14v60z" fill="#3b1a5c"/><g fill="#ffe7a3"><rect x="82" y="40" width="8" height="12" rx="4"/><rect x="40" y="70" width="6" height="10" rx="3"/><rect x="134" y="70" width="6" height="10" rx="3"/><rect x="86" y="80" width="12" height="40" rx="6"/></g></svg>`;
+
+const REALMS=[
+ {id:'lim',name:'Лунный лес Пределов',ch:'Глава 1 · пределы',sym:'∞',intro:'Рыбка нырнула в лес, где всё стремится к бесконечности. Раскрой неопределённости — и тропинка станет короче!'},
+ {id:'der',name:'Хрустальная башня Производных',ch:'Глава 2 · производные, исследование',sym:'f′',intro:'Рыбка взлетела по касательной на вершину башни. Найди наклон каждой ступеньки!'},
+ {id:'int',name:'Сад Первообразных',ch:'Глава 3 · интегралы, все 6 из демо',sym:'∫',intro:'Рыбка спряталась в саду, где под каждым кустом — площадь. Собери первообразные, не забыв про +C!'},
+ {id:'mat',name:'Зеркальный замок Матриц',ch:'Глава 4 · определители, обратная матрица',sym:'|A|',intro:'В зеркальном замке строки меняются местами, а знаки — вместе с ними. Не дай рыбке тебя запутать!'},
+ {id:'sys',name:'Обсерватория Систем',ch:'Глава 4 · Крамер, Гаусс, ФСР, λ',sym:'λ',intro:'Рыбка прыгнула к звёздам по собственным векторам. Найди её λ, пока она не исчезла в ФСР!'},
+ {id:'fnp',name:'Небесные острова',ch:'Приложение · функции нескольких переменных',sym:'∂',intro:'Над облаками функция зависит сразу от x и от y. Иди по градиенту — туда, где растёт быстрее всего!'},
+ {id:'mix',name:'Звёздный трон: финальное заклинание',ch:'Все темы вперемешку · 6 заданий из демо · нужно 10 верных',sym:'✦',intro:'Последний рывок! Рыбка собрала все формулы со всех королевств. Лови её — и КР у тебя в кармане.',final:1}
+];
+const ERR={id:'err',name:'Работа над ошибками',sym:'✎',intro:'Тренировка без сердечек: решай свои ошибки, пока каждая не станет верной. Разбор — сразу после ответа.',train:1};
+const LINES_OK=['Прыжок! Мурка уже ближе!','Мяу-магия сработала ✦','Рыбка испуганно вильнула хвостом!','Ещё чуть-чуть — и она моя!','Бантик сияет, лапки бегут!'];
+const LINES_BAD=['Плюх! Рыбка ускользнула…','Туман Неопределённости сбил Мурку с пути','Ой, не то заклинание — сердечко погасло','Рыбка хихикнула и уплыла дальше'];
+
+const Q={},ALL=[];let cur;
+document.getElementById('qs').textContent.split('\n').forEach(l=>{
+ l=l.trim();if(!l)return;
+ if(l[0]=='#'){cur=l.slice(1).trim();Q[cur]=[];return}
+ const k=l.slice(0,2),v=l.slice(2).trim(),a=Q[cur],it=a[a.length-1];
+ if(k=='Q:'){const q={q:v,w:[],s:[],realm:cur};a.push(q);ALL.push(q)}
+ else if(k=='+ ')it.a=v;else if(k=='- ')it.w.push(v);
+ else if(k=='E:')it.e=v;else if(k=='R:')it.r=v;else if(k=='S:')it.s.push(v);else if(k=='D:')it.d=v;
+});
+Q.mix=ALL;
+const byText=new Map(ALL.map(q=>[q.q,q]));
+
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let best=load('murka-best',{}),MISS=load('murka-miss',{});
+const missList=()=>Object.keys(MISS).filter(t=>byText.has(t)).map(t=>byText.get(t));
+const addMiss=(q,chosen)=>{const m=MISS[q.q]||{n:0};m.n++;m.last=chosen;MISS[q.q]=m;save('murka-miss',MISS)};
+const delMiss=q=>{delete MISS[q.q];save('murka-miss',MISS)};
+const typeset=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})};
+const starStr=n=>[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('');
+const scene=(sym,bubble)=>`<div class="scene"><div class="stars"></div><div class="moon"></div><div class="sym">${sym}</div>${CASTLE}<div class="ground"></div><div class="fish">${FISH}</div><div class="cat">${CAT}</div><div class="hearts-fx"></div>${bubble?`<div class="bubble">${bubble}</div>`:''}</div>`;
+const realmOf=q=>REALMS.find(x=>x.id==q.realm);
+const steps=q=>q.s.length?`<div class="steps"><div class="sh">Разбор по шагам: что куда</div><ol>${q.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:'';
+
+function show(id){for(const s of ['home','play','end','errs'])$(s).hidden=s!=id;window.scrollTo(0,0)}
+
+function home(){
+ $('heroScene').innerHTML=scene('✦','Мяу! Помоги мне вернуть формулы!');
+ $('heroScene').querySelector('.cat').style.setProperty('--p',.35);
+ const n=missList().length;
+ $('realms').innerHTML=REALMS.map(r=>{const d=r.final?6:Q[r.id].filter(q=>q.d).length;
+  return `<button class="realm${r.final?' final':''}" data-id="${r.id}"><span class="ico">${r.sym}</span><span><h3>${r.name}</h3><small>${r.ch} · ${Q[r.id].length} вопросов</small><span class="dtag">${d} из демоверсии</span><div class="stars3">${starStr(best[r.id]||0)}</div></span></button>`}).join('')
+ +`<button class="realm errs" id="toErrs"><span class="ico">✎</span><span><h3>Работа над ошибками</h3><small>${n?`${n} ${plural(n,'вопрос','вопроса','вопросов')} из всех королевств · разбор по шагам сразу`:'Пока пусто: сюда попадёт каждая ошибка из любого королевства'}</small></span></button>`;
+ show('home');
+}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+
+function errs(){
+ const L=missList();
+ $('errCount').textContent=L.length?`${L.length} ${plural(L.length,'вопрос','вопроса','вопросов')}`:'';
+ $('errPlay').hidden=!L.length;
+ $('errList').innerHTML=L.length?L.map((q,i)=>{const m=MISS[q.q];return `<li class="ecard">
+  <div class="qmeta"><span>${realmOf(q).name}</span><span>${q.r}</span>${q.d?`<span class="demo">${q.d}</span>`:''}${m.n>1?`<span>ошибок: ${m.n}</span>`:''}</div>
+  <div class="qtext">${q.q}</div>
+  <div class="pair"><div class="was"><small>Твой ответ</small>${m.last||'—'}</div><div class="right"><small>Правильно</small>${q.a}</div></div>
+  <p class="idea"><b>Идея:</b> ${q.e}</p>${steps(q)}
+  <div class="row"><button class="btn ghost" data-del="${i}">Разобралась, убрать</button></div></li>`}).join('')
+  :`<li class="ecard empty"><b>Ошибок нет.</b> Пройди любое королевство — каждая ошибка попадёт сюда вместе с подробным разбором.</li>`;
+ show('errs');typeset($('errList'));
+}
+
+let S;
+function buildQueue(id,need){
+ if(id=='mix'){const demo=shuffle(ALL.filter(q=>q.d)).slice(0,6);const rest=shuffle(ALL.filter(q=>!demo.includes(q))).slice(0,14);
+  return [...shuffle([...demo,...rest.slice(0,need-6)]),...rest.slice(need-6)]}
+ const pool=Q[id],demo=pool.filter(q=>q.d),rest=shuffle(pool.filter(q=>!q.d)),k=Math.max(0,need-demo.length);
+ return [...shuffle([...demo,...rest.slice(0,k)]),...rest.slice(k)];
+}
+function start(id){
+ let r,queue,need;
+ if(id=='err'){r=ERR;queue=shuffle(missList());need=queue.length;if(!need){errs();return}}
+ else{r=REALMS.find(x=>x.id==id);need=r.final?10:8;queue=buildQueue(id,need)}
+ S={r,need,queue,ok:0,lives:r.train?Infinity:3,streak:0,maxStreak:0,asked:0,miss:[],fixed:0,locked:false};
+ $('ptitle').textContent=r.name;
+ $('pscene').innerHTML=scene(r.sym,r.intro);
+ show('play');next();
+}
+function hud(){
+ $('lives').innerHTML=S.r.train?'<span class="tr">без сердечек</span>':[0,1,2].map(i=>i<S.lives?'♥':'<span class="off">♥</span>').join('');
+ $('prog').innerHTML=Array.from({length:S.need},(_,i)=>`<i class="${i<S.ok?'on':''}"></i>`).join('');
+ $('combo').textContent=S.streak>=2?`комбо ×${S.streak}`:'';
+ $('pscene').querySelector('.cat').style.setProperty('--p',S.ok/S.need);
+}
+function say(t){const b=$('pscene').querySelector('.bubble');if(b)b.innerHTML=t;else $('pscene').querySelector('.scene').insertAdjacentHTML('beforeend',`<div class="bubble">${t}</div>`)}
+function next(){
+ if(!S.queue.length)S.queue=S.r.train?shuffle(missList()):shuffle(Q[S.r.id]);
+ const q=S.queue.shift();S.q=q;S.asked++;S.locked=false;
+ S.opts=shuffle([q.a,...q.w]);
+ $('qmeta').innerHTML=`<span>Вопрос ${S.asked}</span>${q.d?`<span class="demo">★ ${q.d}</span>`:''}<span>${q.r}</span>${S.r.final||S.r.train?`<span>${realmOf(q).name}</span>`:''}`;
+ $('qtext').innerHTML=q.q;
+ $('opts').innerHTML=S.opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${i+1}</b><span>${o}</span></button>`).join('');
+ $('fb').innerHTML='';
+ hud();typeset($('qmeta'));typeset($('qtext'));typeset($('opts'));
+}
+function answer(i){
+ if(S.locked)return;S.locked=true;
+ const q=S.q,good=S.opts[i]==q.a,sc=$('pscene').querySelector('.scene'),cat=sc.querySelector('.cat');
+ [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(S.opts[j]==q.a)b.classList.add('ok');else if(j==i)b.classList.add('bad');else b.classList.add('dim')});
+ sc.classList.remove('splash');cat.classList.remove('run','oops');void cat.offsetWidth;
+ let head,done=false;
+ if(good){
+  S.ok++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
+  if(S.r.train){delMiss(q);S.fixed++}
+  cat.classList.add('run');setTimeout(()=>cat.classList.remove('run'),900);
+  if(S.ok>=S.need){done='win';head='Поймала! ✦';say('Рыбка поймана! Формулы возвращаются…');setTimeout(()=>{sc.classList.add('caught');hearts(sc)},600)}
+  else{const c=S.streak>=3&&S.streak%3==0;head=S.r.train?'Верно — ошибка исправлена!':c?`Комбо ×${S.streak}! Звёздный прыжок ✦`:'Верно!';say(S.r.train?'Эта ошибка больше не страшна!':c?'Тройное мяу-заклинание! Я лечу!':pick(LINES_OK))}
+ }else{
+  S.streak=0;S.miss.push(q);addMiss(q,S.opts[i]);S.queue.splice(Math.min(3,S.queue.length),0,q);
+  cat.classList.add('oops');sc.classList.add('splash');head='Не то заклинание';
+  if(!S.r.train){S.lives--;say(pick(LINES_BAD))}else say('Разберём по шагам — и снова попробуем!');
+  if(S.lives<=0){done='lose';sc.classList.add('lost');say('Рыбка уплыла… но мы её догоним!')}
+ }
+ hud();
+ const label=done=='win'?'Забрать формулы →':done=='lose'?'Итоги →':'Дальше →';
+ $('fb').innerHTML=`<div class="fb ${good?'good':'bad'}"><h4>${head}</h4>${good?'':`<p><b>Правильно:</b> ${q.a}</p>`}<p><b>Идея:</b> ${q.e}</p>${good?`<details><summary>Разбор по шагам</summary>${steps(q)}</details>`:steps(q)}<p class="ref">Учебник: ${q.r}${good?'':' · вопрос добавлен в «Работу над ошибками»'}</p><div class="row"><button class="btn" id="nx">${label}</button></div></div>`;
+ typeset($('fb'));
+ $('nx').onclick=()=>done?end(done):next();
+ $('nx').focus({preventScroll:true});
+ $('fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hearts(sc){const fx=sc.querySelector('.hearts-fx');fx.innerHTML=Array.from({length:9},(_,i)=>`<span style="right:${4+Math.random()*16}%;animation-delay:${i*.12}s">♥</span>`).join('')}
+function end(res){
+ const r=S.r,win=res=='win',stars=r.train?0:win?S.lives:0;
+ if(win&&!r.train&&stars>(best[r.id]||0)){best[r.id]=stars;save('murka-best',best)}
+ $('escene').innerHTML=scene(r.sym,win?'Мур! Формулы спасены!':'Ничего, я отдышусь и снова в погоню!');
+ const sc=$('escene').querySelector('.scene');
+ if(win){sc.classList.add('caught');hearts(sc)}else{sc.querySelector('.cat').style.setProperty('--p',S.ok/S.need);sc.classList.add('lost')}
+ $('estars').innerHTML=r.train?'':starStr(stars);
+ $('etitle').textContent=r.train?'Все ошибки исправлены!':win?(r.final?'Все формулы вернулись — ты готова к КР!':'Рыбка поймана!'):'Рыбка ускользнула';
+ $('etext').textContent=r.train?'Каждый вопрос из списка решён верно — «Работа над ошибками» очищена. Загляни в королевства ещё раз, чтобы закрепить.':win?(r.final?'Туман Неопределённости рассеялся, Волшебная библиотека снова светится. Повтори ошибки ниже — и смело на контрольную.':`Королевство «${r.name}» освобождено. ${stars==3?'Без единой ошибки — идеально!':'Все ошибки уже лежат в «Работе над ошибками».'}`):'Сердечки закончились, но каждая ошибка — подсказка. Все они собраны в «Работе над ошибками» с разбором по шагам.';
+ const acc=Math.round(S.ok/Math.max(1,S.asked)*100);
+ $('estats').innerHTML=`<div><strong>${S.ok}/${S.asked}</strong>верных</div><div><strong>${acc}%</strong>точность</div><div><strong>×${S.maxStreak}</strong>лучшее комбо</div>`;
+ const n=missList().length;$('toErr2').hidden=!n;$('toErr2').textContent=`Работа над ошибками (${n})`;
+ const uniq=[...new Set(S.miss)];
+ $('mh').textContent=uniq.length?'Ошибки этого забега':'Ошибок нет — так держать!';
+ $('miss').innerHTML=uniq.map(q=>`<li><div>${q.q}</div><div class="a">${q.a}</div><div>${q.e}</div>${steps(q)}<div class="r">Учебник: ${q.r}</div></li>`).join('');
+ show('end');typeset($('end'));
+}
+
+$('realms').onclick=e=>{if(e.target.closest('#toErrs'))return errs();const b=e.target.closest('.realm');if(b)start(b.dataset.id)};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i)};
+$('errList').onclick=e=>{const b=e.target.closest('[data-del]');if(b){delMiss(missList()[+b.dataset.del]);errs()}};
+$('back').onclick=()=>S.r.train?errs():home();$('tomap').onclick=home;$('again').onclick=()=>start(S.r.id);
+$('errBack').onclick=home;$('errPlay').onclick=()=>start('err');$('toErr2').onclick=errs;
+$('reset').onclick=()=>{best={};save('murka-best',best);home()};
+document.addEventListener('keydown',e=>{
+ if($('play').hidden||e.altKey||e.ctrlKey||e.metaKey)return;
+ const n=+e.key;
+ if(n>=1&&n<=4&&!S.locked){answer(n-1);e.preventDefault()}
+ else if((e.key=='Enter'||e.key==' ')&&S.locked&&$('nx')&&document.activeElement!=$('nx')){$('nx').click();e.preventDefault()}
+});
+window.addEventListener('load',()=>typeset(document.body));
+home();
+}
+</script>
+</body>
+</html>
