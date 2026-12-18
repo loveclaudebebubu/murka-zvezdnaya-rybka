@@ -14,4 +14,3 @@
 
 - **Мурка и Звёздная рыбка** (алгебра и анализ): https://loveclaudebebubu.github.io/murka-zvezdnaya-rybka/
 - **Учебник** (алгебра и анализ): https://loveclaudebebubu.github.io/murka-zvezdnaya-rybka/uchebnik/
-- **Правовая грамотность** (игра и учебник) переехала в отдельный репозиторий: https://github.com/loveclaudebebubu/pravo, сайт: https://loveclaudebebubu.github.io/pravo/
